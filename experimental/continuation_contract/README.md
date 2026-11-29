@@ -49,3 +49,9 @@ Other observations (OBSERVED in the text; these are not corrections):
 - Fix the A01 reference, either by naming `denominator_process.py` or by recording that the sensor is still to be built. This would go in v0.3.1 or as an amendment, not as an edit to v0.3.
 - Write the expected activation events for Fixtures 01–11 before any trial (§12), so that §13 sensitivity has a denominator.
 - Run C0–C3 (§12) on Fixtures 06, 08 and 09 first. These three have known answers: the supplied "three," the sum 43, and a deliberately missing path.
+
+## Amendment A01-1, 2026-11-29 (PROPOSED; does not edit v0.3)
+
+A01 cites a "denominator sensor" that does not exist under that name (see the resource check above). Proposed resolution: point A01 at the Denominator Root Trace (DRT v0.1), `docs/denominator_trace_v0.1.md` and `core/denominator_trace.py` in [thermodynamic-accountability-framework PR #93](https://github.com/JinnZ2/thermodynamic-accountability-framework/pull/93). That PR is not merged; until it is, this amendment stays PROPOSED and the A01 reference stays UNRESOLVED.
+
+DRT traces each denominator to an ENERGY root or a MEASUREMENT root (the study actually run, within its studied scope). It grades every link, takes the weakest link as the chain's tier, and flags MIXED denominators and undeclared transfers outside the studied scope. Study Aperture's `denominator_process.py` remains the separate instrument for population-selection policy (per enrolled vs per survivor); DRT's fixture F3 carries that case.
