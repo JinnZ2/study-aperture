@@ -183,6 +183,8 @@ runner qualifies every calculation without ranking branching above percolation.
 
 [Card 02 framing provenance](audits/card02-framing-2026-11-11/README.md) preserves a read-only assessment, the user's self-described relational standpoint and blind spot, the assistant's response, and candidate assessor blind spots. Cultural descriptions remain self-report and model/framing explanations remain hypotheses; no multi-model probe, new core card or physical-validity certification is claimed.
 
+[Suleyman / model-welfare evidence audit (external, 2026-11-29)](https://github.com/JinnZ2/curly-octo-happiness/blob/70e2d1c73af6103b248f36e7d011b5113cd2f063/experiments/evidence-audits/2026-11-29-suleyman-model-welfare.md) traces the studies cited in Microsoft AI's draft Code of Conduct and the "model welfare" essay (Palisade shutdown resistance, DeepMind's instruction-ambiguity replication, METR's incident report, alignment faking, biological-naturalism sources) back to their primary sources: dropped words, numerators that change between studies, and claim status at the source. It is kept in JinnZ2/curly-octo-happiness beside the [SRC experiment designs](https://github.com/JinnZ2/curly-octo-happiness/blob/70e2d1c73af6103b248f36e7d011b5113cd2f063/experiments/shutdown-resistance-self-preservation-and-ai-consciousness-claims.md) built from its gaps (all PROPOSED). No validity verdict on any study or position.
+
 ## Work to be done
 
 [ADDENDUM.md](ADDENDUM.md) lists open work, each item with a state: the translation layer (oral reasoning → English → code), remaining toolkit gaps, independence and testing, and repository housekeeping.
