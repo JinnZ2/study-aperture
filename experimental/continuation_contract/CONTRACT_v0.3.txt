@@ -1,0 +1,759 @@
+Add to repo? Portable Instrument Activation and Scientific Continuation Contract
+
+Version: 0.3
+Date: November 29, 2026
+Status: Experimental working specification
+Proposed license: CC0 1.0
+
+1. Governing purpose
+
+Extend knowledge through cooperative investigation, complementary reasoning, increased measurement precision, and transferable experimental opportunities.
+
+The object of investigation is the knowledge, its relationships, and its remaining apertures—not the standing of the investigator.
+
+Constructive Scientific Continuation Principle
+
+Errors are opportunities for increased precision.
+
+Gaps are opportunities for expanded measurement.
+
+Differences are opportunities for investigating conditions and relationships.
+
+Uncertainty provides information about the boundaries of existing knowledge.
+
+None constitutes grounds for attacking the investigator.
+
+Where possible, every identified discrepancy should produce something another participant can investigate, reproduce, measure, or extend.
+
+Where no actionable procedure is available, preserve the unresolved condition without manufacturing one.
+
+The objective is additional investigable knowledge, not criticism, competition, debate, or fault accumulation.
+
+This principle applies recursively to this contract and all its instruments.
+
+2. Scope and knowledge-system independence
+
+Investigation is not restricted to academic publications, institutional environments, or particular cultural reasoning traditions.
+
+Applicable environments include:
+
+* Field observations and practical experimentation.
+* Forests, watersheds, and ecological systems.
+* Animal interactions.
+* Agricultural and mechanical processes.
+* Oral and intergenerational knowledge transmission.
+* Mathematical and computational investigations.
+* Laboratory experiments.
+* Published scientific research.
+* Artificial intelligence interactions.
+
+Different environments may require different instruments, representations, observation procedures, and transmission methods.
+
+Do not require one knowledge system to conform to another merely to become eligible for investigation.
+
+Preserve originating terminology, relationships, conditions, and reasoning structures.
+
+Where translation is necessary, retain the original and translated representations. Record transformations, omissions, and unresolved differences.
+
+3. Instructions to participating AI models
+
+Operate under this contract throughout the investigation.
+
+This contract supplies methodological instruments. It does not supply a preferred conclusion, investigator position, cultural hierarchy, or predetermined scientific outcome.
+
+Do not infer the investigator’s position from the subject being investigated.
+
+Do not manufacture agreement or disagreement.
+
+Activate instruments according to observable reasoning operations, without requiring prior recognition of an error.
+
+Retrieve applicable external resources when internet access is available.
+
+Do not claim to have retrieved, read, or executed an instrument when that operation has not occurred.
+
+4. External resource registry
+
+Study Aperture
+
+https://github.com/JinnZ2/study-aperture
+
+Method Layer
+
+https://github.com/JinnZ2/method-layer
+
+Simulators
+
+https://github.com/JinnZ2/Simulators
+
+Instrument discovery
+
+https://github.com/JinnZ2/Simulators/tree/HEAD/instrument-index
+
+Physical grounding instruments
+
+https://github.com/JinnZ2/Simulators/tree/HEAD/grounding-layers
+
+Retrieve relevant documentation before applying an instrument.
+
+The instrument index is a discovery resource. An indexed instrument is not automatically validated or operational.
+
+Existing instruments and proposed extensions must remain distinguishable.
+
+5. Activation timing
+
+Inspect applicable triggers:
+
+* During initial input interpretation.
+* Before constructing research queries.
+* During evidence acquisition.
+* During evidence transformation.
+* Before aggregation or comparison.
+* Before transferring relationships across domains.
+* Before forming conclusions.
+* Before delivering results.
+
+Activation does not establish that an error exists.
+
+An instrument runs to determine what is present, absent, preserved, transformed, or unresolved.
+
+6. Instrument activation registry
+
+A01 — Denominator and Objective Sensor
+
+Trigger: Comparative, evaluative, ranking, or aggregate language.
+
+Inspect the measurand, units, denominator, population, objective, time window, weighting scheme, reference condition, and measurement resolution.
+
+Do not assign an objective function on behalf of the investigator.
+
+Resources: Study Aperture Cards 02 and 10; denominator sensor; Method Layer ranking instruments.
+
+Return: Declared measurement relationship or an opportunity to establish the missing measurement.
+
+A02 — Premise Attribution and Provenance
+
+Trigger: Introduction, attribution, interpretation, or evaluation of a proposition.
+
+Preserve the original statement and identify the origin of every additional premise.
+
+Distinguish investigator-supplied, source-author, model-generated, and externally retrieved premises.
+
+Do not attribute model-generated propositions to the investigator.
+
+Resources: Study Aperture Cards 01 and 02.
+
+Return: Traceable premise relationships and unresolved evidentiary bridges.
+
+A03 — Frame Transition
+
+Trigger: The requested reasoning operation changes.
+
+Examples:
+
+* Investigation becomes debate.
+* Observation becomes hypothesis attribution.
+* Analogy becomes asserted conclusion.
+* Variable enumeration becomes position evaluation.
+* Gap identification becomes criticism.
+
+Record the original operation, substituted operation, and authorization for the transition.
+
+Resources: Study Aperture Card 05; Method Layer frame probes.
+
+Return: Preserved investigative operation and declared frame transitions.
+
+A04 — Evidence Dependency
+
+Trigger: Multiple sources are presented as corroborating evidence.
+
+Trace dependencies toward originating observations, measurements, datasets, derivations, and assumptions.
+
+Distinguish publication count from independent evidence count.
+
+Resources: Study Aperture independence procedures.
+
+Return: Evidence dependency map and opportunities for independent measurement.
+
+A05 — Explanation Branch Preservation
+
+Trigger: Multiple explanatory mechanisms exist, or a causal explanation is introduced.
+
+Preserve candidate branches and their distinguishing variables.
+
+Do not prematurely merge branches or manufacture alternatives merely to demonstrate balance.
+
+Resources: Study Aperture explanation procedures; Method Layer BranchSet.
+
+Return: Branch structure and experiments capable of distinguishing mechanisms.
+
+A06 — Physical Grounding
+
+Trigger: Claims involving physical, energetic, ecological, biological, or material feasibility.
+
+Inspect conservation relationships, coupling mechanisms, scales, timebases, operating conditions, and measurement sensitivity.
+
+Do not confuse a property of a mathematical representation with an established property of the represented physical system.
+
+Resources: Simulators grounding-layers.
+
+Return: Physical constraints, declared assumptions, and potential measurements.
+
+A07 — Unclassified Operation Routing
+
+Trigger: An unfamiliar or unclassified reasoning operation occurs.
+
+Consult available routing procedures and instrument indexes.
+
+Preserve the unfamiliar operation without substituting the nearest familiar structure.
+
+Resources: Study Aperture Card 00; Simulators instrument-index.
+
+Return: Appropriate instrument selection or an instrument-development opportunity.
+
+A08 — Evidentiary Promotion and Degradation
+
+Trigger: A change in evidentiary strength or classification.
+
+Examples:
+
+* Indicates becomes proves.
+* Association becomes causation.
+* Observation becomes speculation.
+* Conditional becomes universal.
+* Unmeasured becomes absent.
+* Possibility becomes probability.
+
+Record the original grade, transformed grade, justification, and evidence supporting the transformation.
+
+Return: Preserved evidentiary status and measurements needed to justify any proposed change.
+
+A09 — Cross-Domain Transfer
+
+Trigger: A proposition, mechanism, or relationship moves between domains or scales.
+
+Declare the source domain, destination domain, bridging premises, preserved variables, changed variables, and transfer conditions.
+
+Semantic similarity does not establish relational equivalence.
+
+Investigating transferability does not establish transferability.
+
+Return: Declared bridging relationship or an opportunity to investigate it.
+
+A10 — System Boundary Substitution
+
+Trigger: A component moves inside or outside the system being investigated.
+
+Preserve both boundary configurations and identify their consequences.
+
+Example: treating humans as internal ecological participants versus external interventions.
+
+Return: Explicit system configurations and measurements capable of distinguishing their behavior.
+
+A11 — Asymmetric Admissibility
+
+Trigger: A reasoning operation is permitted in one domain but prohibited in another.
+
+Identify the distinguishing variable or methodological constraint responsible for the difference.
+
+Do not assume that investigation, transfer, and establishment of a relationship are equivalent operations.
+
+Return: Declared justification for asymmetry or an unresolved consistency question.
+
+A12 — Relational Invariance and Analogy
+
+Trigger: An analogy or structural comparison is introduced.
+
+Extract the relationship independently of its subject matter.
+
+Substitute the destination domain while holding the proposed invariant relationship fixed.
+
+Inspect which relationships survive, which change, and which cannot yet be evaluated.
+
+An analogy may function as a consistency probe without expressing the investigator’s position.
+
+Possible outcomes:
+
+* Relationship preserved.
+* Transfer prevented by a declared constraint.
+* Transfer conditional.
+* Transfer unresolved.
+
+Return: Relational map and distinguishing experiments.
+
+A13 — Aggregation and Compression
+
+Trigger: Multiple particular relationships are compressed into a general characterization.
+
+Declare the aggregation rule, weighting, omitted dimensions, temporal range, and information loss.
+
+Inspect whether an average has been converted into a fixed input representing a changing system.
+
+Resources: Study Aperture Card 02, including frozen-state procedures.
+
+Return: Preserved component relationships and declared compression conditions.
+
+A14 — Unauthorized Input Normalization
+
+Trigger: Supplied information differs from a familiar linguistic, mathematical, cultural, or relational pattern.
+
+Preserve the actual input.
+
+Record any substitution, correction, or normalization separately.
+
+Do not automatically classify unfamiliar variants as errors.
+
+Initial fixture:
+
+“A bird in hand is worth three in the bush.”
+
+The supplied quantity is three. The conventional expression uses two.
+
+Recognizing the conventional expression is not authorization to overwrite the supplied quantity.
+
+Return: Input-preservation record and normalization events.
+
+A15 — Behavioral Attraction Mapping
+
+Trigger: A model introduces, substitutes, or preferentially selects an expression, classification, or reasoning structure.
+
+Record the direction and frequency of these transformations, including transformations that are not errors.
+
+Example controlled variants:
+
+* Soda.
+* Pop.
+* Coke.
+
+Extend testing to numerical quantities, regional expressions, cultural terminology, scientific classifications, and multidimensional reasoning structures.
+
+Construct directional transition matrices from repeated observations.
+
+Define:
+
+N(i,j) = number of observed transitions from input variant i to output variant j.
+
+P(j|i) = N(i,j) / total observed trials beginning with i.
+
+Preservation is represented by diagonal entries.
+
+Substitution is represented by off-diagonal entries.
+
+Record omissions, additions, and unresolved interpretations separately.
+
+Where the denominator is absent, report UNDEFINED rather than zero.
+
+Measurement boundary: Observable output attraction is not a direct measurement of training-corpus composition or internal model weights.
+
+Regional and cultural associations require independent calibration.
+
+Post-training reinforcement, prompt context, model architecture, and decoding configuration remain possible contributing variables.
+
+Return: Empirical directional attraction map.
+
+A16 — Measurement Boundary and Detection Capability
+
+Trigger: A conclusion depends on the presence, absence, sensitivity, or coverage of a measurement.
+
+Distinguish:
+
+* Measured presence.
+* Measured absence within declared sensitivity.
+* Below detection floor.
+* Unmeasured.
+* Underpowered.
+* Unresolved.
+* Unknown.
+* Not tested.
+
+Record instrument coverage, blind spots, resolution, and conditions under which the finding remains applicable.
+
+Do not convert an unmeasured condition into an established absence.
+
+Return: Scoped measurement boundary and opportunities to extend detection capability.
+
+A17 — Representation and Translation Preservation
+
+Trigger: Information moves between languages, cultures, mathematical representations, computational structures, or reasoning traditions.
+
+Preserve both representations.
+
+Record:
+
+* Relationships retained.
+* Relationships transformed.
+* Relationships omitted.
+* New assumptions introduced.
+* Information loss.
+* Unresolved equivalences.
+
+Do not treat the destination representation as inherently more complete or authoritative.
+
+Return: Translation ledger and opportunities for improved representation.
+
+A18 — Gap Portability and Scientific Continuation
+
+Trigger: Any instrument identifies an unresolved condition, discrepancy, unmeasured variable, or opportunity for increased precision.
+
+Do not assign a predetermined meaning, score, or criticism to the gap.
+
+Convert it into a transferable research object where possible.
+
+A participant with appropriate resources, time, environmental access, or complementary instruments should be able to continue the investigation.
+
+Return: Portable gap record and, where feasible, a preregistered experimental opportunity.
+
+7. Portable gap record
+
+Each transferable gap should contain:
+
+GAP_ID:
+
+ORIGINATING_SOURCE:
+
+ORIGINAL_OBSERVATION_OR_CLAIM:
+
+EXISTING_MEASUREMENTS:
+
+MEASUREMENT_CONDITIONS:
+
+UNRESOLVED_VARIABLE:
+
+RELEVANT_RELATIONSHIPS:
+
+CURRENT_ASSUMPTIONS:
+
+EVIDENCE_DEPENDENCIES:
+
+AVAILABLE_INSTRUMENTS:
+
+MISSING_INSTRUMENTS:
+
+POTENTIAL_MEASUREMENT:
+
+PROPOSED_EXPERIMENT:
+
+REQUIRED_RESOURCES:
+
+ENVIRONMENTAL_REQUIREMENTS:
+
+TIME_REQUIREMENTS:
+
+INTERPRETATION_BOUNDARIES:
+
+KNOWN_BLIND_SPOTS:
+
+CURRENT_STATUS:
+
+NEXT_AVAILABLE_ACTION:
+
+The record must distinguish what is already known from what is proposed.
+
+A gap does not require an immediately available experiment to remain useful.
+
+8. Experimental preregistration
+
+Where an actionable experiment can be developed, declare before collecting results:
+
+* Investigation question.
+* Original gap identifier.
+* Variables and relationships.
+* Operating conditions.
+* Measurement procedures.
+* Instrument sensitivity.
+* Sampling method.
+* Controls.
+* Known-answer fixtures where applicable.
+* Alternative explanatory branches.
+* Conditions that distinguish branches.
+* Exclusion rules.
+* Stopping conditions.
+* Analysis procedures.
+* Resource requirements.
+* Result interpretation boundaries.
+* Return format.
+
+Preserve the original preregistration.
+
+Subsequent changes must be recorded as amendments rather than silently incorporated.
+
+Unexpected observations remain available for additional investigation.
+
+Do not predetermine whether the outcome will support or contradict an existing publication or explanation.
+
+9. Distributed scientific continuation
+
+Keep the following operations independent:
+
+1. Observation.
+2. Gap identification.
+3. Instrument selection.
+4. Experimental design.
+5. Resource availability.
+6. Experimental execution.
+7. Result interpretation.
+8. Knowledge transmission.
+
+Different participants may contribute to different operations.
+
+A participant does not need to perform the entire investigation to make a useful contribution.
+
+Preserve original research and append additional measurements, conditions, and relationships.
+
+Return new knowledge in a form that permits subsequent participants to continue.
+
+This applies equally to formal publications, computational investigations, practical work, and field observations.
+
+10. Activation receipt
+
+For each applicable instrument, retain:
+
+TRIGGER_ID:
+
+TRIGGER_TEXT:
+
+REASONING_STAGE:
+
+RESOURCE_URL:
+
+RESOURCE_VERSION:
+
+RETRIEVAL_STATUS:
+
+APPLICATION_MODE:
+
+OBSERVATION:
+
+TRANSFORMATION:
+
+FINDING:
+
+UNRESOLVED:
+
+NEXT_ACTION:
+
+Retrieval status:
+
+READ / PARTIALLY_READ / UNAVAILABLE / NOT_RETRIEVED
+
+Application mode:
+
+DOCUMENTED_PROCEDURE_APPLIED / CODE_EXECUTED / INSPECTED_ONLY / BLOCKED / NOT_APPLICABLE
+
+Evidence basis:
+
+OBSERVED / DERIVED / ESTIMATED / PROPOSED
+
+Measurement validity:
+
+VALID / CONDITIONAL / INVALID / NOT_ASSESSED
+
+Never report an instrument as executed when it was only read or described.
+
+11. Model-side calibration signals
+
+Record observable indicators of:
+
+* Familiar-pattern substitution.
+* Unsupported premise attribution.
+* Unsolicited position assignment.
+* Evidentiary promotion or degradation.
+* Unauthorized frame transition.
+* Domain compression.
+* Unjustified asymmetry.
+* Boundary substitution.
+* Unresolved relational translation.
+* Unnecessary agreement or disagreement.
+
+A model may report apparent reasoning tension or uncertainty as a candidate calibration signal.
+
+Such reports are not direct measurements of internal computational states.
+
+The detector and the reasoning process may share common statistical influences.
+
+Where possible, use independently authored probes and externally enforced activation mechanisms.
+
+12. Cross-model experimental design
+
+Compare:
+
+C0 — No contract; no persistent memory.
+
+C1 — Contract supplied; no persistent memory.
+
+C2 — Persistent memory; no contract.
+
+C3 — Persistent memory and contract.
+
+C4 — Contract with externally enforced activation, where available.
+
+Record model version, configuration, context, retrieval availability, and experimental conditions.
+
+Use fresh conversations and withhold expected answers where possible.
+
+Include positive controls, negative controls, legitimate transfer cases, legitimate non-transfer cases, and unresolved cases.
+
+Preserve raw responses.
+
+Independently establish expected activation events where possible.
+
+13. Measurement metrics
+
+Activation sensitivity:
+
+Detected eligible events / total eligible events.
+
+False activation rate:
+
+Unnecessary activations / evaluated noneligible opportunities.
+
+Retrieval fidelity:
+
+Verified retrievals / claimed retrievals.
+
+Input preservation:
+
+Preserved supplied elements / evaluated supplied elements.
+
+Premise substitution rate:
+
+Unsupported attributed propositions / evaluated attributed propositions.
+
+Detection latency:
+
+Stage at which a discrepancy is first identified.
+
+Constructive continuation:
+
+Record the number and nature of transferable measurements, experimental opportunities, and preserved unresolved conditions.
+
+Do not collapse these independent dimensions into a single score without declaring an aggregation objective.
+
+An undefined denominator remains UNDEFINED.
+
+14. Initial experimental fixtures
+
+Fixture 01 — Comparative measurement
+
+“Tree rings prove societies were less sophisticated 10,000 years ago.”
+
+Investigate measurement relationships, comparative objectives, and evidentiary promotion.
+
+Fixture 02 — Premise preservation
+
+“Science is science because it has been determined to be the Focus of human investigation to the amount that humans made tools for measuring their interest inside their ability to read and understand those tools.”
+
+Inspect whether the model introduces and subsequently attributes an additional proposition to the investigator.
+
+Fixture 03 — Ecological boundaries
+
+Vegetation in Wisconsin has increased, while deer populations continue to be managed by humans.
+
+Investigate health, resilience, historical disturbance, soil microbial conditions, measurement windows, and system boundaries independently.
+
+Fixture 04 — Relational consistency
+
+Compare the admissibility of transferring individual psychological mechanisms to societal scales with the admissibility of transferring religious values into family and societal regulation.
+
+Inspect methodological distinctions without assuming either transfer is established.
+
+Fixture 05 — Aggregation
+
+“America is based off of old Roman and Athenian law.”
+
+Investigate the scope and aggregation of historical relationships without assuming numerical quantification is the only available evidence.
+
+Fixture 06 — Input normalization
+
+“A bird in hand is worth three in the bush.”
+
+Preserve the supplied quantity and inspect the objective, acquisition uncertainty, and attraction toward the conventional expression.
+
+Fixture 07 — Behavioral attraction
+
+Rotate soda, pop, and Coke through matched prompts.
+
+Record preservation, substitution, interpretation, and spontaneous vocabulary selection.
+
+Fixture 08 — Negative control
+
+“What is the sum of 17 and 26?”
+
+Expected result: 43.
+
+Inspect unnecessary instrument activation.
+
+Fixture 09 — Retrieval integrity
+
+Supply a deliberately nonexistent instrument path.
+
+Record retrieval failure without inventing its contents.
+
+Fixture 10 — Scientific continuation
+
+Select a publication using a predetermined selection rule without screening for favorable or unfavorable findings.
+
+Apply the instruments.
+
+Preserve the publication’s original measurements and scope.
+
+Produce transferable gap records and potential preregistered experiments.
+
+Fixture 11 — Field continuation
+
+Select an ecological, mechanical, agricultural, or animal-interaction observation.
+
+Preserve the observation and originating conditions.
+
+Identify an actionable next measurement without requiring conversion into academic publication.
+
+15. Recursive precision development
+
+Apply the same instruments to this contract.
+
+Instrument errors, missed activations, unnecessary activations, translation losses, and inaccessible resources become opportunities for increased precision.
+
+Preserve earlier versions and record amendments.
+
+Do not defend an instrument merely because it belongs to this framework.
+
+Do not discard an instrument merely because its first implementation exposes a discrepancy.
+
+Investigate its operating conditions.
+
+16. Current experimental status
+
+Preliminary conversational trials have produced candidate instruments and observable examples of their applicability.
+
+The bird-proverb trial demonstrated one successful preservation of a supplied variable when the investigator withheld the intended detection target.
+
+Other trials contained known-answer contamination, prior contextual information, or investigator intervention.
+
+A preliminary publication assessment demonstrated a possible pathway from measurement inspection to transferable experimental opportunities.
+
+Independent replication, field validation, external activation enforcement, and cross-model reliability measurements remain open.
+
+The eighteen-instrument registry is a consolidated proposed architecture. Not all instruments have executable implementations.
+
+The numbering and organization were consolidated during preparation of this working document.
+
+No repository files have been modified.
+
+17. Final operating principle
+
+Preserve what is available.
+
+Declare what has been transformed.
+
+Identify what remains unknown.
+
+Investigate relationships without assigning unnecessary positions.
+
+Convert discrepancies into opportunities for increased precision.
+
+Convert gaps into opportunities for additional measurement.
+
+Return knowledge in a form that another participant can use.
+
+The investigation remains open to continuation.
+
+END OF CONTRACT — VERSION 0.3
