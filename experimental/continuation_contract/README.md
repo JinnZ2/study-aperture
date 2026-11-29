@@ -8,6 +8,8 @@ Status: EXPERIMENTAL working specification, v0.3 (2026-11-29). License: CC0 1.0,
 - Size: 758 lines, 23,839 bytes.
 - The first line, "Add to repo?", was the user's question to Perplexity and was pasted together with the contract. The title follows it on the same line. The line is kept so that the file stays byte-identical to what was supplied.
 - Who drafted the text, and with which system, is not recorded here.
+- **Note, 2026-11-29 (from the user):** the draft was written by GPT (OpenAI) in a conversation the user worked through with it, then supplied here. The model version and the transcript are not recorded.
+- **Note, 2026-11-29 (from the user):** the A01 denominator work will be developed together with the user. The direction given is that denominators trace down to energy as the common base, with any layer above it declaring its grade. This is a design direction, not yet an instrument.
 
 The contract tells participating AI models when to activate instruments. It points to Study Aperture, Method Layer and Simulators for the instruments themselves. It is not wired into `assess.py`, the cards or `AI_ENTRY_PROMPT.md`, and it does not change any of them. Changes to the contract go in as new versions or dated amendments beside v0.3, as its own §15 requires.
 
