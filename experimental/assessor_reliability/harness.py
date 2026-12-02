@@ -16,7 +16,9 @@ REPO_ROOT = EXPERIMENT_ROOT.parents[1]
 CORE_FILES = ["assess.py", "TEMPLATE.json", "AI_ENTRY_PROMPT.md", "CLAUDE.md"] + [
     "cards/" + name for name in (
         "00_ROUTING.md", "01_CLAIMS.md", "02_PREMISES.md", "03_INDEPENDENCE.md",
-        "04_EXPLANATIONS.md", "05_POSITION.md", "06_RECORDS.md")]
+        "04_EXPLANATIONS.md", "05_POSITION.md", "06_RECORDS.md",
+        # Schema drift fix, 2026-12-02: main's method now includes cards 07-10.
+        "07_READ_CEILING.md", "08_BOUND.md", "09_CONTROL.md", "10_OBJECTIVE.md")]
 REQUIRED_RECORD = {
     "schema": str, "title": str, "pub_type": str, "citation": str,
     "materials": str, "decision_context": str, "claims": list,
@@ -176,7 +178,8 @@ def prompt_for(case, source_root, freeze_dir):
     governing = (root / "method/AI_ENTRY_PROMPT.md").read_text()
     governing += "\n\n" + "\n\n".join((root / "method" / f).read_text() for f in CORE_FILES if f.startswith("cards/"))
     governing += """\n\nEXPERIMENTAL TRANSPORT INSTRUCTIONS (not changes to the method):
-Return strict JSON with assessment (unchanged study-aperture/1), evidence, findings, provenance.
+Return strict JSON with assessment (study-aperture/2, as assess.py defines it), evidence, findings, provenance.
+The assessment must list sources with a read depth each (UNDECLARED when not stated); graded claims name rests_on.
 The assessment must retain schema/title/pub_type/citation/materials/decision_context/claims/tools/decisions/notes.
 Evidence items: claim_id, source_id, integer start/end (Unicode character offsets, [start,end)),
 quote, rendering QUOTATION or PARAPHRASE, origin SUPPLIED/RETRIEVED/PRIOR, transformation, justification.
@@ -230,8 +233,8 @@ def validate_output(parsed, freeze_dir, base_dir):
             elif not isinstance(record[key], kind):
                 errors.append("assessment." + key + " has wrong type")
                 shape_ok = False
-        if record.get("schema") != "study-aperture/1":
-            errors.append("assessment.schema is not study-aperture/1")
+        if record.get("schema") != "study-aperture/2":
+            errors.append("assessment.schema is not study-aperture/2")
             shape_ok = False
         for collection in ("claims", "tools", "decisions", "design_checks", "averages", "lab_refs"):
             if collection in record:
@@ -290,6 +293,8 @@ def validate_output(parsed, freeze_dir, base_dir):
         try:
             errors.extend(validator.check(record, str(base_dir)))
             result["incompleteness"] = validator.incompleteness(record, str(base_dir))
+            # Valid-but-flagged is recorded separately; flags are not violations.
+            result["flags"] = validator.flags(record) if hasattr(validator, "flags") else "NOT_AVAILABLE"
         except (KeyError, TypeError, ValueError, AttributeError) as exc:
             errors.append("frozen validator could not process record: " + str(exc))
     result["schema_valid"] = not errors and not missing
