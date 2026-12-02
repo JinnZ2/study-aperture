@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "repo": "JinnZ2/study-aperture",
+  "base_commit": "cf00398bcab6979018b9587b560b44c4f478d7b1",
+  "date": "2026-12-01",
+  "scanner": "numcheck.py (copy in JinnZ2/Living-Intelligence-Database audit/number-provenance-2026-12-01)",
+  "status": "PROPOSED",
+  "counts": {
+   "FALSE_POSITIVE": 1
+  },
+  "kind_hint_counts": {
+   "CLAIM_VALUE": 1
+  },
+  "computed_output_excluded": {
+   "values": 0,
+   "files": 0
+  },
+  "values_edited": 0,
+  "efficiency_scope_missing": 0,
+  "slots_added_2026_12_01": [
+   "boundary",
+   "environment_window"
+  ],
+  "open_rows": 0
+ },
+ "rows": [
+  {
+   "id": "NP-001",
+   "file": "experimental/scope_audit_lab/reviews/physics-cases/results.json",
+   "json_path": "uncertainty.conditional_examples[1].residual_standard_uncertainty",
+   "value": 1.0,
+   "candidate_class": "FALSE_POSITIVE",
+   "signals": [
+    "computed output: residual_variance = 3^2 + 4^2 - 2*12 = 1, sqrt = 1.0; written by compute_review.py beside it; covariance 12 stated as an explicit synthetic assumption"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": null,
+   "reference_condition": null,
+   "units": "U",
+   "units_note": "2026-12-02 dated note, OBSERVED: results.json (experimental/scope_audit_lab/reviews/physics-cases/results.json) gives covariance_and_variance_units = \"U^2\"; residual_standard_uncertainty is the square root of a variance, so its units are U. Row class (FALSE_POSITIVE) and review_outcome unchanged.",
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": "CLEARED on reading 2026-12-01",
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  }
+ ],
+ "computed_output_files": {}
+}

@@ -29,9 +29,11 @@ class HarnessTests(unittest.TestCase):
         harness.freeze_battery(self.freeze, self.battery_root / "cases.json")
         self.prompt = harness.prompt_for(self.case, self.battery_root, self.freeze)
         start = text.index("If")
-        self.output = {"assessment": {"schema": "study-aperture/1", "title": "Constructed source", "pub_type": "COMMENTARY",
+        self.output = {"assessment": {"schema": "study-aperture/2", "title": "Constructed source", "pub_type": "COMMENTARY",
+            "sources": [{"id": "S0", "location": "S1", "depth": "UNDECLARED"}],
             "citation": "S1", "materials": "Supplied synthetic source", "decision_context": "UNDECLARED",
-            "claims": [{"id": "C1", "text": text[start:-1], "evidence_location": "S1:" + str(start), "support": "UNDETERMINED"}],
+            "claims": [{"id": "C1", "text": text[start:-1], "evidence_location": "S1:" + str(start), "support": "UNDETERMINED",
+                        "rests_on": [{"source": "S0", "depth": "UNDECLARED"}]}],
             "tools": [], "decisions": [{"id": "D1", "text": "Whether to act", "state": "UNRESOLVED"}], "notes": "UNDECLARED"},
             "evidence": [{"claim_id": "C1", "source_id": "S1", "start": start, "end": len(text)-1,
                           "quote": text[start:-1], "rendering": "QUOTATION", "origin": "SUPPLIED",
