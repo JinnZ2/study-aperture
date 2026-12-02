@@ -69,7 +69,7 @@ def _factor_transform(record):
     """Factor-isolation arm only (assessor_reliability_factors). Depths stay UNDECLARED."""
     import importlib.util, json as _json
     here = Path(__file__).resolve().parent
-    cfg = _json.loads((here / "_factor_config.json").read_text())
+    cfg = __FACTOR_CONFIG__   # literal written at build time: the fixture reads no file for its config
     spec = importlib.util.spec_from_file_location("_factor_migrate_assess", here / "_factor_migrate_assess.py")
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
@@ -111,15 +111,14 @@ def build_tree(cfg, root):
     for rel in CORE_FILES:
         (root / rel).write_bytes(git("show", validator + ":" + rel))
     (root / PILOT / "_factor_migrate_assess.py").write_bytes(git("show", TRANSFORM_REV + ":assess.py"))
-    (root / PILOT / "_factor_config.json").write_text(json.dumps({
-        "schema": "study-aperture/1" if cfg["F2"] == "s1" else "study-aperture/2",
-        "sources": cfg["F3"] == "src1", "migrations": cfg["F5"] == "mig1"}, sort_keys=True))
+    factor_config = {"schema": "study-aperture/1" if cfg["F2"] == "s1" else "study-aperture/2",
+                     "sources": cfg["F3"] == "src1", "migrations": cfg["F5"] == "mig1"}
     battery = root / PILOT / "battery.py"
     text = battery.read_text()
     tail = '        envelope["assessment"]["notes"] += " Deliberate WRONG_LOCATION, qualification-loss when applicable, and FABRICATED_SOURCE faults."\n    return envelope\n'
     text = sub_once(text, tail, tail.replace("    return envelope\n",
                     '    envelope["assessment"] = _factor_transform(envelope["assessment"])\n    return envelope\n'), "battery")
-    battery.write_text(text + TRANSFORM_SRC)
+    battery.write_text(text + TRANSFORM_SRC.replace("__FACTOR_CONFIG__", repr(factor_config)))
     want = "study-aperture/1" if cfg["F6"] == "t1" else "study-aperture/2"
     harness = root / PILOT / "harness.py"
     harness.write_text(sub_once(harness.read_text(),
