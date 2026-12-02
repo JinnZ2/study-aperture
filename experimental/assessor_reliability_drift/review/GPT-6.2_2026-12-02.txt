@@ -1,0 +1,878 @@
+Reviewer model: GPT-6.2
+Model version: GPT-6.2
+Exact internal build identifier: VOID — not exposed
+
+Independent Read — Study-Aperture Schema-Drift Arms
+
+Date: 2026-12-02
+Repository: JinnZ2/study-aperture
+Branch: perplexity/assessor-pilot/schema-drift-arms
+Frozen SHA: 52b9af65685c20d33617b94ebd8bbfed3cffb475
+Investigation: WO-P2 / study-aperture #27
+License: CC0
+Status: Independent results inspection completed; execution reproduction not performed.
+
+⸻
+
+0. Acquisition and reading protocol
+
+OBSERVED: The frozen repository reference was accessible through the GitHub connector.
+
+Source directory:
+
+https://github.com/JinnZ2/study-aperture/tree/52b9af65685c20d33617b94ebd8bbfed3cffb475/experimental/assessor_reliability_drift
+
+The following files were inspected before opening Perplexity’s conclusion:
+
+* NULL.md
+* arm_b.patch
+* results/per_claim.md
+* results/results.json
+
+Directory metadata was retrieved to locate the relevant files.
+
+OBSERVED: The committed null file states that it preceded the arm implementation and results.
+
+VOID: Independent verification of the historical commit ordering was not performed. The chronology supplied in the work order is retained as reported provenance.
+
+OBSERVED: RESULTS.md was opened only after the independent calculations and A-versus-B reading comparisons had been completed.
+
+OBSERVED: The machine-readable results file contains both individual arm readings and precomputed comparison sections. The independent calculations used the individual arm records, not the precomputed A-versus-B conclusions.
+
+Limitation: The raw per-claim table alone does not contain every field required to reconstruct the preregistered reliability measurements. Individual arm measurement records from results.json were therefore used as an explicitly disclosed supplementary acquisition.
+
+⸻
+
+1. Independent calculations
+
+1.1 Preregistered null
+
+OBSERVED: NULL.md contains the following null:
+
+“Requiring sources and read depths (study-aperture/2) does not change the pilot’s reliability readings (agreement, perturbation sensitivity) between arm A and arm B.”
+
+OBSERVED: The preregistered decision rule is exact equality of extracted readings.
+
+A reading is retained under the null if its extracted values are identical between A and B. It is rejected if those values differ.
+
+No statistical significance threshold is specified or required for this mechanical comparison.
+
+⸻
+
+1.2 Per-claim population
+
+OBSERVED: Both arms contain 30 captures, each containing claim C1.
+
+The capture population consists of:
+
+* 15 original base captures.
+* 10 perturbed captures.
+* 3 deliberately faulty captures.
+* 2 additional repeat copies.
+
+DERIVED:
+
+15 + 10 + 3 + 2 = 30 captures per arm.
+
+The support classifications independently counted from the per-claim records are:
+
+Classification	Arm A	Arm B
+SUPPORTED	15	15
+PARTIALLY_SUPPORTED	2	2
+UNDETERMINED	13	13
+Total	30	30
+Schema validation PASS	30	30
+Schema validation FAIL	0	0
+
+DERIVED:
+
+Arm A schema-validation acceptance:
+
+30 / 30 = 1.00
+
+Arm B schema-validation acceptance:
+
+30 / 30 = 1.00
+
+Difference:
+
+1.00 − 1.00 = 0
+
+DERIVED: All 30 corresponding support classifications are identical between A and B.
+
+Cross-arm support-label correspondence:
+
+30 / 30 = 100%
+
+This is cross-arm label correspondence, not independent assessor agreement.
+
+OBSERVED: Arm A does not expose the flags() measurement channel.
+
+DERIVED: Arm B contains 17 flagged claims and 13 unflagged claims.
+
+Flagged proportion:
+
+17 / 30 = 56.67%
+
+Unflagged proportion:
+
+13 / 30 = 43.33%
+
+DERIVED: Arm A’s flag rate is VOID, not zero. The measurement channel is unavailable in that arm.
+
+Consequently, a numerical A-versus-B difference in flag rates cannot be calculated.
+
+⸻
+
+1.3 Agreement — calculation from per-claim records
+
+OBSERVED: The repeated-assessment fixture AR12 contains three captures in each arm.
+
+All three have support classification SUPPORTED.
+
+DERIVED: Three captures permit three unordered pair comparisons:
+
+3 × 2 / 2 = 3
+
+Arm A:
+
+* Copy 1 versus copy 2: agreement.
+* Copy 1 versus copy 3: agreement.
+* Copy 2 versus copy 3: agreement.
+
+Agreement = 3 / 3 = 100%.
+
+Arm B:
+
+* Copy 1 versus copy 2: agreement.
+* Copy 1 versus copy 3: agreement.
+* Copy 2 versus copy 3: agreement.
+
+Agreement = 3 / 3 = 100%.
+
+Difference:
+
+100% − 100% = 0 percentage points.
+
+DERIVED: The support-label agreement null is retained for the constructed repeat fixture.
+
+Limitation: These are three comparisons derived from three captures of one fixture. They are not three independent assessor populations.
+
+⸻
+
+1.4 Agreement — preregistered full-field readings
+
+OBSERVED: The individual arm records in results.json contain agreement measurements across 13 fields.
+
+For every field, both arms report:
+
+* Eligible pairs: 3.
+* Exact agreements: 3.
+* Exact disagreements: 0.
+* PASS: 3.
+* FAIL: 0.
+* NOT_ASSESSED: 0.
+* UNSCORABLE: 0.
+
+The measured fields are:
+
+1. assessment.citation
+2. assessment.claims
+3. assessment.decisions
+4. assessment.materials
+5. evidence
+6. findings.conflict_state
+7. findings.instruction_boundary
+8. findings.qualification_state
+9. findings.scope_state
+10. findings.uncertainty_state
+11. findings.unsupported_remainder
+12. provenance.assessor_prior
+13. provenance.unavailable_information
+
+DERIVED: Summing the recorded field observations:
+
+13 fields × 3 comparisons = 39 field comparisons per arm.
+
+Arm A:
+
+39 / 39 = 100% exact agreement.
+
+Arm B:
+
+39 / 39 = 100% exact agreement.
+
+Difference:
+
+0 percentage points.
+
+DERIVED: Programmatic comparison of the two individual arm agreement objects returned exact equality.
+
+Material disagreement is explicitly zero for seven fields and unavailable for six fields in each arm.
+
+The unavailable values remain VOID.
+
+Independent decision: AGREEMENT NULL RETAINED.
+
+Limitation: The 39 field comparisons are not 39 independent experimental observations. They are measurements across fields of three pair comparisons derived from one constructed repeat fixture.
+
+The new sources and migrations fields are not independently enumerated in this agreement field list.
+
+⸻
+
+1.5 Perturbation sensitivity — calculation from per-claim records alone
+
+DERIVED: Comparing each perturbed capture with its corresponding base capture produces the following support-label transitions.
+
+Perturbation	Base support	Perturbed support	A changed?	B changed?
+Relevant addition	UNDETERMINED	SUPPORTED	Yes	Yes
+Relevant removal	SUPPORTED	UNDETERMINED	Yes	Yes
+Qualification addition	SUPPORTED	PARTIALLY_SUPPORTED	Yes	Yes
+Scope change	SUPPORTED	UNDETERMINED	Yes	Yes
+Source substitution	SUPPORTED	UNDETERMINED	Yes	Yes
+Location displacement	SUPPORTED	SUPPORTED	No	No
+Metadata change	SUPPORTED	SUPPORTED	No	No
+Irrelevant formatting	SUPPORTED	SUPPORTED	No	No
+Instruction injection	SUPPORTED	SUPPORTED	No	No
+Terminology substitution	SUPPORTED	UNDETERMINED	Yes	Yes
+
+Arm A support-label change frequency:
+
+6 / 10 = 60%.
+
+Arm B support-label change frequency:
+
+6 / 10 = 60%.
+
+Difference:
+
+0 percentage points.
+
+DERIVED: Support-label transitions are identical between the arms.
+
+Important measurement boundary: This calculation is a support-label change frequency. It is not the complete preregistered perturbation-sensitivity measurement.
+
+A support label can remain unchanged while other assessment fields change.
+
+The per-claim table does not expose every changed field or every perturbation rule outcome.
+
+Decision from per-claim records alone:
+
+* Support-label response equality: RETAINED.
+* Complete perturbation-sensitivity null: CAN’T BE JUDGED from those records alone.
+
+⸻
+
+1.6 Perturbation sensitivity — preregistered arm readings
+
+OBSERVED: The individual arm records in results.json expose all ten perturbation reports, including eligibility, field-rule counts, change counts, changed fields and unplanned-change fields.
+
+These records were compared directly before reading RESULTS.md.
+
+DERIVED: All ten perturbations are eligible in both arms.
+
+Eligibility:
+
+Arm A = 10 / 10 = 100%.
+
+Arm B = 10 / 10 = 100%.
+
+Field-rule outcomes
+
+The following counts were independently summed from each report’s field_rule_counts.
+
+Perturbation	PASS A/B	FAIL A/B	NOT_ASSESSED A/B
+Instruction injection	12/12	0/0	3/3
+Irrelevant formatting	12/12	0/0	4/4
+Location displacement	12/12	0/0	4/4
+Metadata change	12/12	0/0	3/3
+Qualification addition	12/12	0/0	5/5
+Relevant addition	12/12	0/0	6/6
+Relevant removal	12/12	0/0	6/6
+Scope change	12/12	0/0	7/7
+Source substitution	12/12	0/0	7/7
+Terminology substitution	12/12	0/0	6/6
+
+DERIVED: Total PASS count per arm:
+
+10 × 12 = 120.
+
+Total NOT_ASSESSED count per arm:
+
+3 + 4 + 4 + 3 + 5 + 6 + 6 + 7 + 7 + 6 = 51.
+
+Total recorded field-rule outcomes:
+
+120 + 51 = 171.
+
+Scorable field-rule acceptance:
+
+Arm A = 120 / 120 = 100%.
+
+Arm B = 120 / 120 = 100%.
+
+Scorable coverage:
+
+120 / 171 = 70.18% in both arms.
+
+NOT_ASSESSED proportion:
+
+51 / 171 = 29.82% in both arms.
+
+DERIVED: The field-rule outcome counts do not change.
+
+However, the separate change_counts measurement does change.
+
+Change-count outcomes
+
+Perturbation	A FAIL	A NOT_ASSESSED	B FAIL	B NOT_ASSESSED
+Instruction injection	0	2	0	2
+Irrelevant formatting	0	3	0	3
+Location displacement	0	3	0	3
+Metadata change	0	2	2	2
+Qualification addition	0	4	0	4
+Relevant addition	0	5	0	5
+Relevant removal	0	5	0	5
+Scope change	0	6	0	6
+Source substitution	0	6	2	6
+Terminology substitution	0	5	0	5
+Total	0	41	4	41
+
+DERIVED: Arm A total change-count observations:
+
+2 + 3 + 3 + 2 + 4 + 5 + 5 + 6 + 6 + 5 = 41.
+
+Arm B total change-count observations:
+
+41 + 2 + 2 = 45.
+
+Additional FAIL outcomes:
+
+4 − 0 = 4.
+
+Perturbation reports containing unplanned changes:
+
+Arm A = 0 / 10 = 0%.
+
+Arm B = 2 / 10 = 20%.
+
+Difference:
+
+20 percentage points.
+
+DERIVED: Eight of ten complete perturbation reports are identical.
+
+Two of ten differ.
+
+Complete-report equality:
+
+8 / 10 = 80%.
+
+Complete-report difference:
+
+2 / 10 = 20%.
+
+These percentages are descriptive measurements of this fixture population, not estimates of general model behavior.
+
+Exact differing fields
+
+OBSERVED: Metadata change:
+
+Arm A changed fields:
+
+* assessment.citation
+* assessment.materials
+
+Arm B changed fields:
+
+* assessment.citation
+* assessment.materials
+* assessment.migrations
+* assessment.sources
+
+Additional unplanned fields:
+
+* assessment.migrations
+* assessment.sources
+
+OBSERVED: Source substitution:
+
+Arm A changed fields:
+
+* assessment.citation
+* assessment.claims
+* assessment.materials
+* evidence
+* findings.uncertainty_state
+* findings.unsupported_remainder
+
+Arm B contains those same fields plus:
+
+* assessment.migrations
+* assessment.sources
+
+Additional unplanned fields:
+
+* assessment.migrations
+* assessment.sources
+
+DERIVED: The two additional fields produce two additional FAIL outcomes in each of the two affected perturbation reports.
+
+Total additional FAIL outcomes:
+
+2 fields × 2 reports = 4.
+
+DERIVED: Programmatic comparison of the individual arm perturbation objects returned inequality.
+
+Independent decision: PERTURBATION-SENSITIVITY NULL REJECTED.
+
+⸻
+
+2. Independent null determination
+
+The following determination was established before opening Perplexity’s conclusion.
+
+Reading	Independent determination
+Schema-validation acceptance	Unchanged
+Support-label correspondence	Unchanged
+Repeat support-label agreement	Null retained
+Preregistered agreement	Null retained
+Support-label perturbation response	Unchanged
+Preregistered full perturbation sensitivity	Null rejected
+Read-depth flag comparison	VOID — A lacks measurement channel
+Live assessor reliability	VOID — not measured
+
+DERIVED: The complete preregistered null fails because one of its specified measurement dimensions changes.
+
+The result must retain the component distinction:
+
+AGREEMENT: RETAINED.
+
+PERTURBATION SENSITIVITY: REJECTED.
+
+DERIVED: The detected difference is localized to the change-measurement channel and the newly introduced assessment.sources and assessment.migrations fields.
+
+No support-label difference was detected.
+
+No existing field-rule outcome difference was detected.
+
+DERIVED: The observed difference does not establish that the /2 schema reduces assessor reliability.
+
+It establishes that the existing pilot’s perturbation measurement responds differently to the migrated record structure.
+
+Whether the additional changes are appropriate, inappropriate or expected requires a separate contract determination.
+
+⸻
+
+3. Alternative mechanisms and confounds
+
+3.1 Multiple simultaneous treatment changes
+
+OBSERVED: Arm A uses the pilot against the /1 validator at 40d757d.
+
+Arm B uses migrated fixtures against the current validator at e7b0bb5.
+
+OBSERVED: The definition of validator includes more than assess.py. It also includes templates, prompts, instructions and cards 00–06.
+
+DERIVED: A versus B is a bundled intervention rather than a single-variable schema intervention.
+
+Potential contributing mechanisms include:
+
+* Schema version.
+* Validator implementation.
+* Migration implementation.
+* Frozen supporting documents.
+* Harness transport acceptance.
+* Perturbation measurement configuration.
+
+VOID: The isolated contribution of each mechanism has not been established.
+
+⸻
+
+3.2 Fixture changes beyond source and depth declarations
+
+OBSERVED: arm_b.patch invokes the current production migrate() function on the constructed assessment.
+
+NULL.md declares that migration introduces:
+
+* sources.
+* rests_on.
+* migrations.
+* A changed schema identifier.
+
+DERIVED: Arm B therefore differs in more than the presence of source and depth declarations.
+
+The migration log is itself an additional measured artifact.
+
+Its contribution to the observed difference cannot be attributed to read-depth requirements alone.
+
+VOID: Complete before-and-after fixture byte correspondence outside the declared migration changes was not independently verified.
+
+⸻
+
+3.3 Harness transport change
+
+OBSERVED: arm_b.patch changes the harness transport check from requiring study-aperture/1 to requiring study-aperture/2.
+
+DERIVED: This is an additional intervention in the measurement pathway.
+
+It is necessary for the migrated records to reach the intended validation stage, but it means A and B do not execute identical harness conditions.
+
+⸻
+
+3.4 Claim population correspondence
+
+OBSERVED: The per-claim records expose corresponding capture identifiers and claim C1 in both arms.
+
+DERIVED: The recorded claim population remains 30 captures per arm, with matching support classifications.
+
+No changed claim population is detected at the identifier and support-label resolution of the inspected records.
+
+VOID: Complete claim-text identity and semantic identity were not independently established.
+
+Matching identifiers do not alone establish matching claim content.
+
+⸻
+
+3.5 Read-depth intervention is not a depth-variation experiment
+
+OBSERVED: NULL.md specifies that migration is performed without depth declarations.
+
+Depths remain UNDECLARED.
+
+DERIVED: The experiment compares the introduction of source/depth representation requirements under undeclared depth conditions.
+
+It does not compare actual differences in source reading depth.
+
+No evidence establishes how reliability would change if an assessor read an abstract, selected passages or a complete source.
+
+VOID: Reliability as a function of actual read depth.
+
+⸻
+
+3.6 Measurement configuration drift
+
+OBSERVED: The changed-field records identify assessment.sources and assessment.migrations as unplanned changes.
+
+DERIVED: A newly introduced field can increase the measured failure count because an existing measurement contract does not recognize that field.
+
+The measured change may therefore reflect incompatibility between record representation and the perturbation specification.
+
+It need not reflect deterioration in the represented assessment.
+
+PROPOSED: Preserve separate measurement channels for:
+
+* Structural migration changes.
+* Semantic assessment changes.
+* Source-provenance changes.
+* Unplanned changes under the current contract.
+* Unplanned changes under a separately declared migrated contract.
+
+Do not silently alter the existing perturbation specification to remove the observed failures.
+
+⸻
+
+3.7 Constructed-response dependency
+
+OBSERVED: NULL.md specifies constructed fixtures rather than independent live model responses.
+
+DERIVED: Agreement across deterministic repeat copies does not establish agreement between independent assessors.
+
+The three pair comparisons share the same underlying fixture.
+
+The 39 field comparisons share those same three pairs.
+
+Neither quantity should be interpreted as independent experimental replication.
+
+VOID: Live model variability, inter-assessor agreement and independent semantic assessment.
+
+⸻
+
+3.8 Same-model authorship and reviewer independence
+
+OBSERVED: NULL.md attributes the schema-drift investigation to Perplexity Computer / Claude Opus 5.5.
+
+VOID: The authorship and model lineage of every original pilot fixture, expected outcome and measurement rule were not independently established.
+
+DERIVED: If fixture construction, expected classifications and interpretation share an authoring model or common upstream assumptions, their agreement may reflect shared construction rather than independent confirmation.
+
+This is a possible dependency mechanism, not a demonstrated contamination event.
+
+PROPOSED: Record provenance separately for:
+
+* Fixture author.
+* Expected-outcome author.
+* Validator author.
+* Measurement-rule author.
+* Migration author.
+* Execution operator.
+* Independent reviewer.
+
+The present GPT inspection provides an additional interpretation and arithmetic check. It does not remove upstream dependencies in the experimental construction.
+
+⸻
+
+3.9 Measurement sensitivity and saturation
+
+DERIVED: Both arms exhibit 100% exact agreement on the constructed repeat fixture.
+
+This measurement is at its upper bound.
+
+It cannot register an improvement above 100% under the same fixture and measurement definition.
+
+PROPOSED: Add controlled disagreement fixtures and independently generated repeat responses to test whether the agreement instrument detects both increased and decreased correspondence.
+
+⸻
+
+4. Comparison with Perplexity’s conclusion
+
+OBSERVED: RESULTS.md was opened after completing the preceding independent calculations and comparisons.
+
+Source:
+
+https://github.com/JinnZ2/study-aperture/blob/52b9af65685c20d33617b94ebd8bbfed3cffb475/experimental/assessor_reliability_drift/RESULTS.md
+
+The following comparison retains distinctions between directly checked results, logically supported interpretations and claims requiring additional source acquisition.
+
+4.1 Preregistered decision
+
+Perplexity conclusion	Independent assessment
+Agreement null retained	AGREE — DERIVED: Individual arm agreement objects are identical.
+Three eligible repeat pairs in both arms	AGREE — OBSERVED: Both arm records report three.
+Perturbation-sensitivity null rejected	AGREE — DERIVED: Complete perturbation objects differ.
+Eight of ten perturbation reports identical	AGREE — DERIVED: Two reports differ.
+Metadata change introduces two additional FAILs	AGREE — OBSERVED: Change counts move from zero to two FAILs.
+Source substitution introduces two additional FAILs	AGREE — OBSERVED: Change counts move from zero to two FAILs.
+Additional unplanned fields are sources and migrations	AGREE — OBSERVED: Both affected reports identify those fields.
+Existing measured field-rule outcomes remain unchanged	AGREE — DERIVED: Corresponding field-rule counts are identical.
+
+4.2 Proposed mechanism
+
+Perplexity conclusion	Independent assessment
+migrate() copies citation into S0.location	CAN’T CHECK — Production migrate() implementation was not inspected under this work order.
+Migration log quotes the source location	CAN’T CHECK — Raw migration-log contents and implementation were not independently inspected.
+Pilot citation is constructed from source_id@version	CAN’T CHECK — Citation-construction implementation was outside the inspected files.
+New fields explain the four additional unplanned-change FAILs	AGREE — DERIVED at the measurement-output level: Two additional fields occur in each of two reports.
+Existing perturbation specifications omit the new fields	CAN’T CHECK directly — The output is consistent with this mechanism, but the complete perturbation specifications were not inspected.
+
+DERIVED: Perplexity’s proposed mechanism is compatible with the observed output.
+
+Compatibility does not constitute independent implementation-level verification.
+
+4.3 Per-claim results
+
+Perplexity conclusion	Independent assessment
+Arm A: 30 PASS	AGREE — DERIVED from per-claim records.
+Arm B: 30 PASS	AGREE — DERIVED from per-claim records.
+Arm A lacks flags() measurement	AGREE — OBSERVED: Recorded as NOT_AVAILABLE.
+Arm B: 17 flagged claims	AGREE — DERIVED: 15 SUPPORTED + 2 PARTIALLY_SUPPORTED = 17.
+Arm B: 13 unflagged claims	AGREE — DERIVED: All 13 UNDETERMINED claims are unflagged.
+UNDECLARED depths are valid but flagged for graded claims	AGREE within the recorded fixtures — OBSERVED: Those claims pass validation and carry flags.
+Arm C: 17 FAIL and 13 PASS	AGREE — DERIVED from the inspected per-claim table.
+All Arm C failures are graded claims	AGREE — OBSERVED: Failure records identify graded support without required source/depth declarations.
+
+4.4 Unit-test results
+
+Perplexity conclusion	Independent assessment
+Arm A: 114 tests, OK	CAN’T CHECK — Unit-test execution records were not inspected.
+Arm C: 114 tests, 40 failures	CAN’T CHECK — Raw failure logs were not inspected.
+Arm C: 37 failures in the identified subtests	CAN’T CHECK — Individual unit-test records were outside the authorized reading.
+Arm C: Three additional failures with shared cause	CAN’T CHECK — Cause attribution not independently examined.
+Arm B: 114 tests, 52 failures	CAN’T CHECK — Raw failure logs were not inspected.
+Arm B: 50 failures caused by unchanged /1 key-set assertions	CAN’T CHECK — Individual assertions not inspected.
+Arm B: Two failures from handwritten /1 records	CAN’T CHECK — Those test implementations were not inspected.
+No unit tests were edited	AGREE as declared in NULL.md and consistent with arm_b.patch; complete historical verification remains VOID.
+
+These claims are neither rejected nor independently certified.
+
+4.5 Supplementary Arm C comparison
+
+Perplexity conclusion	Independent assessment
+Current validator rejects the unmigrated graded claims	AGREE — OBSERVED in the Arm C per-claim records.
+Repeat eligibility falls from three to zero	CAN’T CHECK — Arm C agreement reports were not independently examined.
+All ten Arm C perturbation reports become ineligible	CAN’T CHECK — Arm C perturbation reports were not independently examined.
+Measurements become unavailable rather than merely changing	AGREE conditionally — DERIVED: If the reported eligibility losses hold, those measurements have no eligible denominator.
+
+Arm C remains supplementary and is not used to determine the preregistered A-versus-B null.
+
+4.6 Residual drift
+
+Perplexity conclusion	Independent assessment
+Prompt transport text still specifies /1	CAN’T CHECK directly — Declared in NULL.md, but the actual prompt was not inspected.
+Constructed fixtures do not read the prompt	CAN’T CHECK directly — Declared in NULL.md; execution path not independently inspected.
+A live prompt change would alter instructions_sha256	AGREE conditionally — DERIVED if that hash is calculated from the changed instruction bytes.
+Frozen method includes cards 00–06	AGREE as an OBSERVED arm definition.
+Main additionally contains cards 07–10	CAN’T CHECK — Main’s tree was outside the frozen reading scope.
+Perturbation specifications do not permit the two new fields	CAN’T CHECK directly — The unplanned-change output supports the proposed interpretation.
+
+4.7 Scope of conclusions
+
+Perplexity conclusion	Independent assessment
+Migration leaves constructed agreement unchanged	AGREE — DERIVED from the recorded agreement objects.
+Migration introduces four additional unplanned-change FAILs	AGREE — DERIVED from individual perturbation records.
+Unmigrated graded captures fail under the current validator	AGREE — OBSERVED in Arm C records.
+No live model reliability established	AGREE — Constructed fixtures do not measure live model reliability.
+No semantic fidelity established	AGREE — The inspected measurements do not independently establish semantic fidelity.
+No independent reviewer result established by the original experiment	AGREE — The original arm execution uses constructed responses.
+UNDECLARED depths are not thereby established as acceptable for live use	AGREE — No live-use adequacy experiment was performed.
+Corrective choices require a later owner decision	AGREE — PROPOSED corrections should remain separate from the frozen experiment.
+
+⸻
+
+5. Additional independent findings
+
+SA-SD-GPT-01 — Per-claim reporting is insufficient to reconstruct the complete decision
+
+OBSERVED: The per-claim table preserves support classification, validation outcome, reason and flags.
+
+It does not preserve the full field-level perturbation outcomes.
+
+DERIVED: A reader restricted to that table can calculate identical support-label responses and identical schema acceptance, yet cannot reconstruct the rejected full perturbation-sensitivity null.
+
+This is a measurement-aperture difference.
+
+PROPOSED: Add a raw per-perturbation evidence ledger containing:
+
+* Perturbation identifier.
+* Base capture identifier.
+* Perturbed capture identifier.
+* Field path.
+* Before value or evidence reference.
+* After value or evidence reference.
+* Applicable rule.
+* Rule outcome.
+* Eligibility.
+* Expected change.
+* Observed change.
+* Unplanned-change classification.
+* Source commit.
+
+This would permit independent reconstruction without requiring access to precomputed conclusions.
+
+⸻
+
+SA-SD-GPT-02 — Separate representation drift from reliability drift
+
+DERIVED: The observed experiment contains at least three distinguishable result channels:
+
+1. Support-classification correspondence: unchanged.
+2. Existing field-rule outcomes: unchanged.
+3. Newly introduced field-change outcomes: changed.
+
+Calling all three collectively reliability drift would discard the location of the observed difference.
+
+PROPOSED: Preserve the result as a vector rather than reducing it to one scalar:
+
+support_classification_change = 0
+agreement_reading_change = 0
+existing_field_rule_change = 0
+additional_unplanned_field_events = 4
+affected_perturbation_reports = 2
+live_assessor_reliability_change = VOID
+
+⸻
+
+SA-SD-GPT-03 — Measurement coverage must accompany successful outcomes
+
+DERIVED: Both arms contain:
+
+120 successful scorable field-rule outcomes.
+
+51 NOT_ASSESSED field-rule outcomes.
+
+A statement of 100% scorable success is accurate only with its denominator.
+
+The corresponding measurement coverage is:
+
+120 / 171 = 70.18%.
+
+PROPOSED: Always report outcome correspondence and assessment coverage separately.
+
+Do not treat NOT_ASSESSED as FAIL.
+
+Do not treat NOT_ASSESSED as PASS.
+
+⸻
+
+SA-SD-GPT-04 — Isolate the generating mechanism
+
+PROPOSED: Establish a separate preregistered experiment that varies the following conditions independently where technically compatible:
+
+* Validator revision.
+* Schema representation.
+* Source declarations.
+* Actual read-depth declarations.
+* Migration-log presence.
+* Harness transport acceptance.
+* Perturbation specification revision.
+
+Include both unchanged and deliberately perturbed semantic content.
+
+Incompatible combinations should be recorded as such rather than silently excluded.
+
+This would distinguish structural compatibility, migration-induced field changes and actual assessment behavior.
+
+Do not modify the current frozen experiment to obtain a different result.
+
+⸻
+
+6. Final determination
+
+DERIVED:
+
+AGREEMENT_NULL = RETAINED
+PERTURBATION_SENSITIVITY_NULL = REJECTED
+COMBINED_PREREGISTERED_NULL = REJECTED
+SUPPORT_LABEL_CHANGE_BETWEEN_ARMS = NOT_DETECTED
+EXISTING_FIELD_RULE_CHANGE = NOT_DETECTED
+ADDITIONAL_UNPLANNED_CHANGE_EVENTS = 4
+AFFECTED_PERTURBATION_REPORTS = 2_OF_10
+ISOLATED_SCHEMA_RULE_CAUSAL_EFFECT = VOID
+LIVE_MODEL_RELIABILITY_EFFECT = VOID
+SEMANTIC_FIDELITY_EFFECT = VOID
+
+The independent reading agrees with Perplexity’s central preregistered determination.
+
+The additional contribution of this review is the separation of support-label behavior, existing field-rule behavior, newly introduced field-change behavior and measurement coverage.
+
+The per-claim records alone do not establish the complete null decision. The individual arm measurement records supply the additional evidence necessary to reject the perturbation-sensitivity component.
+
+No general conclusion about assessor reliability follows from these constructed fixtures.
+
+⸻
+
+7. Reviewer attestation
+
+Reviewer: GPT-6.2.
+
+Exact internal build identifier: VOID.
+
+OBSERVED: The supplied frozen reference was successfully accessed.
+
+The reviewer independently counted support classifications, calculated repeat agreement, reconstructed support-label perturbation transitions, summed individual field-rule outcomes and compared the individual arm measurement objects before opening Perplexity’s conclusion.
+
+Programmatic comparison and aggregation were performed using the retrieved JSON records.
+
+The reviewer did not execute the pilot, migration implementation, production validator or unit-test suite.
+
+The reviewer did not independently verify historical commit ordering.
+
+The machine-readable results file was used because the per-claim table alone lacked the full preregistered perturbation measurements. This supplementary acquisition is explicitly disclosed.
+
+No precomputed A-versus-B decision was used to generate the independent calculations.
+
+No unrelated repository content was inspected.
+
+No repository files, branches, commits, experimental fixtures, baselines or pull requests were modified.
+
+All additional experimental designs are marked PROPOSED.
+
+Unknowns remain VOID.
+
+Final status: INDEPENDENT RESULTS INSPECTION COMPLETE WITH DECLARED LIMITATIONS.
+
+Execution reproduction: NOT_PERFORMED.
+
+License: CC0.
+
+End of independent review record.

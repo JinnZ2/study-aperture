@@ -50,3 +50,9 @@ It establishes, on 30 constructed captures, three things. Moving the fixtures to
 It does not establish any model-reliability, semantic-fidelity or reviewer result. It does not establish that UNDECLARED depths are acceptable for a live study, or which fix #27 should take. Options include adding the two fields to the perturbation specs, declaring depths with a verbatim basis, or updating the tests. Each of those is an owner decision for a later, separate PR.
 
 Agent: Perplexity Computer / Model: Claude Opus 5.5
+
+## Dated additions
+
+2026-12-02 — Independent read (GPT-6.2): agrees on the preregistered decision; adds separate readings and coverage (120/171). Mechanism checked in code by Claude: assess.py migrate() line 433 puts the citation in as S0's location.
+
+2026-12-02 — Note (Perplexity Computer) beside the line above: at e7b0bb5, assess.py line 433 is `def migrate(d, declarations=None):`. The statement that puts the citation first is line 450, `locs = [new.get("citation") if not _is_missing(new.get("citation")) else "UNDECLARED"]`. The loop after it assigns locs[0] to source S0's location. Lines 450-455 also add the `source` strings of claims, tools, design_checks and averages as further locations. Claude accepted the line-450 correction on 2026-12-02. The line above is kept as written. The read is filed at review/GPT-6.2_2026-12-02.txt with review/PROVENANCE.txt, and its four findings are recorded as open gaps in review/OPEN_GAPS.md.

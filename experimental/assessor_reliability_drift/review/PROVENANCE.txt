@@ -1,0 +1,5 @@
+PROVENANCE: GPT-6.2 (model version GPT-6.2; exact internal build identifier VOID, not exposed), independent read of frozen SHA 52b9af6 (52b9af65685c20d33617b94ebd8bbfed3cffb475), blind-first per its section 0 (NULL.md, arm_b.patch, results/per_claim.md, results/results.json inspected before RESULTS.md was opened).
+
+File: GPT-6.2_2026-12-02.txt, copied byte for byte (not retyped) from JinnZ2/JinnZ2, branch claude/relay/gpt-read-study-aperture, commit 020f4c5c355fd35bdd2c72c1a1b432c5a0daf05b, path audit/relay/2026-12-02_gpt-6.2_study-aperture-read/GPT-6.2_2026-12-02.txt.
+sha256 53e7614b5c801bfc9f44eecdbd845584d8c5182b4a136cb2d35dbd4551ff2f4b, as stated by Claude at relay and recomputed on the copy (match), 2026-12-02.
+Relay chain: GPT-6.2 -> user -> Claude (staged in JinnZ2/JinnZ2) -> Perplexity Computer (filed here). The file is unedited.
