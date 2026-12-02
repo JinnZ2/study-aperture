@@ -19,6 +19,12 @@ $A init --file $F --title "Miyoshi et al. (2026): Local Acceleration of Multi-Me
   --materials "Press release only (read through a fetch tool). Paper, figures, methods and supplement NOT read: Wiley and phys.org pages returned client errors. Independent check: arXiv:2602.03990 abstract page (CALET on the ISS, same storm), read through a fetch tool. Baker et al. 2014 (origin of the barrier) not read." \
   --context "User-chosen study. Two decisions it could feed: whether spacecraft radiation planning can treat the region inside about 3 Earth radii as protected from multi-MeV electrons, and whether radiation-belt forecast models need a local acceleration source at low L. No decision owner named."
 
+# ---- sources and read depth (Card 07); each basis is quoted from --materials above
+$A source --file $F --id S1 --location "$U" --depth PRESS_RELEASE \
+  --basis "Press release only (read through a fetch tool)"
+$A source --file $F --id S2 --location "$V" --depth ABSTRACT \
+  --basis "arXiv:2602.03990 abstract page (CALET on the ISS, same storm), read through a fetch tool"
+
 # ---- design checks (at press-release depth; most are not inspectable)
 $A design --file $F --check selection --state CHECKED --source "$U" \
   --finding "One storm (May 2024), described as a superstorm. The release reports no other event and no generalization. n = 1 event: the result is an existence observation, not a rate."
@@ -40,6 +46,10 @@ $A claim --file $F --id C1 --label OBSERVED --support SUPPORTED --grade MEASURED
   --range "May 2024 storm and after" \
   --falsifiers "Arase and CALET both report presence from different orbits and detectors. A shared contamination (for example penetrating protons counted as electrons) would have to affect both." \
   --source "$U"
+# decided 2026-11-15: C1 was graded above its read depth (PRESS_RELEASE; Card 07 table 4a).
+# Downgraded to the ceiling, no override; the original grade stays in the claim's downgrades log.
+$A downgrade --file $F --id C1 --support UNTESTED --grade UNDECLARED --by user \
+  --reason "graded above read depth"
 $A claim --file $F --id C2 --label DERIVED --support UNDETERMINED --grade UNDECLARED \
   --text "the electrons were accelerated locally rather than infiltrating from outer radiation belts" \
   --evidence "Press release: a distinct local PSD peak near the barrier boundary that strengthened over time. Method not read." \
@@ -62,6 +72,9 @@ $A claim --file $F --id C4 --label DERIVED --support PARTIALLY_SUPPORTED --grade
   --instrument "comparison of the May 2024 observation against the boundary location" \
   --falsifiers "The 2014 boundary was characterized over storms of a range that did not include a superstorm; if so, 'broken' and 'outside the conditions it was measured in' predict the same observation." \
   --source "$U"
+# decided 2026-11-15: C4 graded above its read depth too (PRESS_RELEASE), same as C1.
+$A downgrade --file $F --id C4 --support UNTESTED --by user \
+  --reason "graded above read depth"
 
 # ---- input averages (Card 02 frozen-state check)
 $A average --file $F --id A1 --text "location of the impenetrable barrier (inner edge of multi-MeV electrons)" --value "about 3 Earth radii (L about 2.8)" \
@@ -79,6 +92,8 @@ $A tool --file $F --id T2 --card 01 --state RUN --source "$U" \
   --output "4 claims. Conditional form of C2: IF the PSD peak is real in adiabatic coordinates (field-model independent) AND transport plus loss cannot build a growing peak there, THEN the electrons were accelerated locally. Neither antecedent is checkable from the release."
 $A tool --file $F --id T3 --card 02 --state RUN --source "$U" \
   --output "C1 graded MEASURED_PRESENT (direct detection, corroborated). C2 and C3 UNDECLARED: PSD depends on a field model not named in the material, and the chorus link is by timing. Two input averages, both FROZEN as stated: the barrier location (A1) and the typical recovery time (A2)."
+$A annotate --file $F --id T3 --date 2026-11-15 \
+  --note "pre-downgrade output; C1 now UNTESTED / UNDECLARED, see claim log"
 $A tool --file $F --id T4 --card 03 --state RUN --source "$V" \
   --output "Independent route for C1: CALET on the ISS (different orbit, detector, team) sees relativistic electrons at L 2.2-3.2 for months after the storm. Supports presence, not mechanism: CALET reports count rates, not PSD. CALET's own wording ('pushed down' from the outer belt, per its plain language summary as read) is a transport reading of the same event. So: agreement on presence, the two routes differ on mechanism wording."
 $A tool --file $F --id T5 --card 04 --state RUN --source "$U" \
