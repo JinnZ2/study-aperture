@@ -15,6 +15,8 @@ Excluded as computed output (inside run/result paths, provenance = the generatin
 | `SUM_MISMATCH` | Siblings that should close to 1 or 100 and don't |
 | `FALSE_POSITIVE` | Flagged, cleared on reading, reason given |
 
+2026-12-02: NP-001 units filled (U), dated note in register.json; no other change.
+
 `kind_hint`: `CLAIM_VALUE` (a number about the world: needs a source) or `DESIGN_OR_EXAMPLE` (config, rules, schema, example, scenario: needs a stated rationale, or the label ILLUSTRATIVE). Path-based hint, not a decision.
 
 Signals: `PRECISION_EXCESS` (2+ decimals, no method), `REPEATED_VALUE xN files`.
