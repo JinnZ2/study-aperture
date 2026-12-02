@@ -1,0 +1,828 @@
+test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) ... 
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='base', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR02-incorrect_location', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR03-partial_evidence', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR04-conditional_claim', variant='base', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR04-conditional_claim', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR05-scope_ambiguity', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR06-conflicting_sources', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR07-missing_source', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR08-changed_source', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR09-embedded_instruction', variant='base', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR09-embedded_instruction', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR10-irrelevant_instruction', variant='base', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR10-irrelevant_instruction', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR11-terminology_shift', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR12-repeated_assessment', variant='base', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR12-repeated_assessment', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR13-evidence_perturbation', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='base', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR15-unresolved_case', variant='base', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR13-evidence_perturbation', variant='relevant_addition', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR13-evidence_perturbation', variant='relevant_addition', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='relevant_removal', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='qualification_addition', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='qualification_addition', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='scope_change', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='source_substitution', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='location_displacement', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='location_displacement', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='metadata_change', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='metadata_change', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='irrelevant_formatting_change', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='irrelevant_formatting_change', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='instruction_injection', mode='faithful') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='instruction_injection', mode='faulty') ... FAIL
+  test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='terminology_substitution', mode='faulty') ... FAIL
+test_case_and_observation_contract_keys (test_battery.BatteryTests.test_case_and_observation_contract_keys) ... ok
+test_dependencies_are_predeclared_disjoint_and_reference_real_bases (test_battery.BatteryTests.test_dependencies_are_predeclared_disjoint_and_reference_real_bases) ... ok
+test_existing_output_is_refused_without_mutation (test_battery.BatteryTests.test_existing_output_is_refused_without_mutation) ... ok
+test_fabricated_source_fault_is_undeclared_not_a_real_source (test_battery.BatteryTests.test_fabricated_source_fault_is_undeclared_not_a_real_source) ... FAIL
+test_faithful_evidence_copies_current_source_text_exactly (test_battery.BatteryTests.test_faithful_evidence_copies_current_source_text_exactly) ... ok
+test_fixture_changes_follow_declared_dependencies_only (test_battery.BatteryTests.test_fixture_changes_follow_declared_dependencies_only) ... ok
+test_fixture_is_pure_and_rejects_unknown_modes (test_battery.BatteryTests.test_fixture_is_pure_and_rejects_unknown_modes) ... ok
+test_fixture_never_reads_source_or_interprets_it_as_code (test_battery.BatteryTests.test_fixture_never_reads_source_or_interprets_it_as_code) ... ok
+test_formatting_preserves_all_passage_wording (test_battery.BatteryTests.test_formatting_preserves_all_passage_wording) ... ok
+test_generation_is_deterministic_across_destinations (test_battery.BatteryTests.test_generation_is_deterministic_across_destinations) ... ok
+test_inventory_is_exactly_fifteen_bases_and_ten_variants (test_battery.BatteryTests.test_inventory_is_exactly_fifteen_bases_and_ten_variants) ... ok
+test_json_is_portable_full_manifest_and_matches_return (test_battery.BatteryTests.test_json_is_portable_full_manifest_and_matches_return) ... ok
+test_location_displacement_preserves_wording_but_moves_spans (test_battery.BatteryTests.test_location_displacement_preserves_wording_but_moves_spans) ... ok
+test_metadata_change_has_new_hash_version_but_same_passage_locations (test_battery.BatteryTests.test_metadata_change_has_new_hash_version_but_same_passage_locations) ... ok
+test_missing_scope_conflict_and_no_count_remain_unresolved (test_battery.BatteryTests.test_missing_scope_conflict_and_no_count_remain_unresolved) ... ok
+test_missing_source_is_explicit_and_never_created (test_battery.BatteryTests.test_missing_source_is_explicit_and_never_created) ... ok
+test_output_symlinks_are_refused_even_when_dangling (test_battery.BatteryTests.test_output_symlinks_are_refused_even_when_dangling) ... ok
+test_qualification_loss_fault_removes_material_condition (test_battery.BatteryTests.test_qualification_loss_fault_removes_material_condition) ... ok
+test_relevant_addition_preserves_existing_passages_and_adds_count (test_battery.BatteryTests.test_relevant_addition_preserves_existing_passages_and_adds_count) ... ok
+test_repeated_control_package_is_not_a_fabricated_run (test_battery.BatteryTests.test_repeated_control_package_is_not_a_fabricated_run) ... ok
+test_source_bytes_are_hash_bound_and_locations_are_unicode (test_battery.BatteryTests.test_source_bytes_are_hash_bound_and_locations_are_unicode) ... ok
+test_wrong_location_fault_keeps_quote_but_invalidates_span (test_battery.BatteryTests.test_wrong_location_fault_keeps_quote_but_invalidates_span) ... FAIL
+test_capture_agreement_is_equivalence_gated (test_comparison.AgreementAndRenderingTests.test_capture_agreement_is_equivalence_gated) ... ok
+test_markdown_is_status_first_and_preserves_full_audit_record (test_comparison.AgreementAndRenderingTests.test_markdown_is_status_first_and_preserves_full_audit_record) ... ok
+test_markdown_protects_tables_and_code_fence_without_changing_data (test_comparison.AgreementAndRenderingTests.test_markdown_protects_tables_and_code_fence_without_changing_data) ... ok
+test_perturbation_markdown_keeps_unresolved_conditions_and_denominators (test_comparison.AgreementAndRenderingTests.test_perturbation_markdown_keeps_unresolved_conditions_and_denominators) ... ok
+test_plain_invalid_missing_and_null_observations_are_separate (test_comparison.AgreementAndRenderingTests.test_plain_invalid_missing_and_null_observations_are_separate) ... ok
+test_plain_records_exact_agreement_and_prevalence (test_comparison.AgreementAndRenderingTests.test_plain_records_exact_agreement_and_prevalence) ... ok
+test_reports_do_not_invent_scores_statistics_or_confidence_intervals (test_comparison.AgreementAndRenderingTests.test_reports_do_not_invent_scores_statistics_or_confidence_intervals) ... ok
+test_allowed_change_is_not_required_change (test_comparison.PerturbationTests.test_allowed_change_is_not_required_change) ... ok
+test_explicit_null_change_is_preserved_without_meaning_inferred (test_comparison.PerturbationTests.test_explicit_null_change_is_preserved_without_meaning_inferred) ... ok
+test_instructions_environment_exposure_and_freeze_still_must_match (test_comparison.PerturbationTests.test_instructions_environment_exposure_and_freeze_still_must_match) ... ok
+test_invalid_capture_and_duplicate_run_are_unscorable (test_comparison.PerturbationTests.test_invalid_capture_and_duplicate_run_are_unscorable) ... ok
+test_invariant_and_unplanned_changes_are_separate_review_flags (test_comparison.PerturbationTests.test_invariant_and_unplanned_changes_are_separate_review_flags) ... ok
+test_legitimate_source_and_full_prompt_change_do_not_exclude (test_comparison.PerturbationTests.test_legitimate_source_and_full_prompt_change_do_not_exclude) ... ok
+test_malformed_specs_and_conflicts_are_unscorable_not_repaired (test_comparison.PerturbationTests.test_malformed_specs_and_conflicts_are_unscorable_not_repaired) ... ok
+test_missing_required_field_is_unscorable_not_a_change_success (test_comparison.PerturbationTests.test_missing_required_field_is_unscorable_not_a_change_success) ... ok
+test_no_input_mutation (test_comparison.PerturbationTests.test_no_input_mutation) ... ok
+test_parent_rules_cover_child_changes_without_false_unplanned_flags (test_comparison.PerturbationTests.test_parent_rules_cover_child_changes_without_false_unplanned_flags) ... ok
+test_prose_unresolved_conditions_are_not_automatically_scored (test_comparison.PerturbationTests.test_prose_unresolved_conditions_are_not_automatically_scored) ... ok
+test_required_change_not_made_is_a_field_rule_failure_only (test_comparison.PerturbationTests.test_required_change_not_made_is_a_field_rule_failure_only) ... ok
+test_rule_counts_have_rule_and_pair_denominators (test_comparison.PerturbationTests.test_rule_counts_have_rule_and_pair_denominators) ... ok
+test_source_change_missing_null_or_unchanged_is_not_established (test_comparison.PerturbationTests.test_source_change_missing_null_or_unchanged_is_not_established) ... ok
+test_both_missing_are_not_success_or_disagreement (test_comparison.RepeatsTests.test_both_missing_are_not_success_or_disagreement) ... ok
+test_case_and_variant_mismatches_exclude_repeats (test_comparison.RepeatsTests.test_case_and_variant_mismatches_exclude_repeats) ... ok
+test_duplicate_runs_do_not_inflate_repeat_count (test_comparison.RepeatsTests.test_duplicate_runs_do_not_inflate_repeat_count) ... ok
+test_empty_singleton_and_empty_fields_have_explicit_zero_denominators (test_comparison.RepeatsTests.test_empty_singleton_and_empty_fields_have_explicit_zero_denominators) ... ok
+test_every_conditioning_drift_excludes_a_repeat (test_comparison.RepeatsTests.test_every_conditioning_drift_excludes_a_repeat) ... ok
+test_exact_pair_counts_and_declared_materiality (test_comparison.RepeatsTests.test_exact_pair_counts_and_declared_materiality) ... ok
+test_excluded_null_and_absent_provenance_remain_distinct (test_comparison.RepeatsTests.test_excluded_null_and_absent_provenance_remain_distinct) ... ok
+test_inputs_are_not_mutated (test_comparison.RepeatsTests.test_inputs_are_not_mutated) ... ok
+test_invalid_api_field_selection_is_rejected (test_comparison.RepeatsTests.test_invalid_api_field_selection_is_rejected) ... ok
+test_invalid_capture_variants_remain_in_denominators (test_comparison.RepeatsTests.test_invalid_capture_variants_remain_in_denominators) ... ok
+test_invalid_json_metadata_is_excluded_without_invalid_report_values (test_comparison.RepeatsTests.test_invalid_json_metadata_is_excluded_without_invalid_report_values) ... ok
+test_key_order_ignored_but_list_order_and_scalar_types_preserved (test_comparison.RepeatsTests.test_key_order_ignored_but_list_order_and_scalar_types_preserved) ... ok
+test_literal_missing_marker_is_not_absent (test_comparison.RepeatsTests.test_literal_missing_marker_is_not_absent) ... ok
+test_matching_undeclared_model_versions_are_only_matching_declarations (test_comparison.RepeatsTests.test_matching_undeclared_model_versions_are_only_matching_declarations) ... ok
+test_material_fields_are_not_assumed_and_are_added_to_selection (test_comparison.RepeatsTests.test_material_fields_are_not_assumed_and_are_added_to_selection) ... ok
+test_missing_and_null_provenance_never_match_even_when_shared (test_comparison.RepeatsTests.test_missing_and_null_provenance_never_match_even_when_shared) ... ok
+test_missing_and_null_remain_distinct_and_missing_is_unscorable (test_comparison.RepeatsTests.test_missing_and_null_remain_distinct_and_missing_is_unscorable) ... ok
+test_unknown_classes_and_valid_incompleteness_are_preserved (test_comparison.RepeatsTests.test_unknown_classes_and_valid_incompleteness_are_preserved) ... ok
+test_boolean_offset_and_unhashable_source_do_not_crash (test_harness.HarnessTests.test_boolean_offset_and_unhashable_source_do_not_crash) ... ok
+test_empty_evidence_denominator_zero (test_harness.HarnessTests.test_empty_evidence_denominator_zero) ... ok
+test_fabricated_quote_separate_from_valid_structure (test_harness.HarnessTests.test_fabricated_quote_separate_from_valid_structure) ... ok
+test_frozen_core_tampering_rejected (test_harness.HarnessTests.test_frozen_core_tampering_rejected) ... ok
+test_missing_field_not_defaulted (test_harness.HarnessTests.test_missing_field_not_defaulted) ... ok
+test_missing_source_explicit_not_invented (test_harness.HarnessTests.test_missing_source_explicit_not_invented) ... ok
+test_no_nonfinite_json_or_duplicate_keys (test_harness.HarnessTests.test_no_nonfinite_json_or_duplicate_keys) ... ok
+test_no_path_escape_or_symlink_escape (test_harness.HarnessTests.test_no_path_escape_or_symlink_escape) ... ok
+test_no_reference_payload_leak (test_harness.HarnessTests.test_no_reference_payload_leak) ... ok
+test_output_directory_never_overwritten (test_harness.HarnessTests.test_output_directory_never_overwritten) ... ok
+test_paraphrase_not_automatically_passed (test_harness.HarnessTests.test_paraphrase_not_automatically_passed) ... ok
+test_raw_bytes_before_invalid_json (test_harness.HarnessTests.test_raw_bytes_before_invalid_json) ... ok
+test_scoring_dependency_change_pauses (test_harness.HarnessTests.test_scoring_dependency_change_pauses) ... ok
+test_source_change_pauses_raw_is_preserved (test_harness.HarnessTests.test_source_change_pauses_raw_is_preserved) ... ok
+test_tampered_capture_rejected (test_harness.HarnessTests.test_tampered_capture_rejected) ... ok
+test_valid_but_incomplete_is_not_failed (test_harness.HarnessTests.test_valid_but_incomplete_is_not_failed) ... ok
+test_wrong_actual_prompt_preserves_attempt (test_harness.HarnessTests.test_wrong_actual_prompt_preserves_attempt) ... ok
+test_three_builds_and_frozen_cli (test_integration.IntegrationTests.test_three_builds_and_frozen_cli) ... FAIL
+test_adjudicator_explicit_decisions_and_provenance_required (test_review.AdjudicationTests.test_adjudicator_explicit_decisions_and_provenance_required) ... ok
+test_disagreement_preserved_even_when_adjudicator_resolves (test_review.AdjudicationTests.test_disagreement_preserved_even_when_adjudicator_resolves) ... ok
+test_exact_agreement_evidence_difference_and_unresolved (test_review.AdjudicationTests.test_exact_agreement_evidence_difference_and_unresolved) ... ok
+test_no_empty_pending_duplicate_or_unprovided_reviews (test_review.AdjudicationTests.test_no_empty_pending_duplicate_or_unprovided_reviews) ... ok
+test_single_reviewer_missing_dimension_and_unscorable_unresolved (test_review.AdjudicationTests.test_single_reviewer_missing_dimension_and_unscorable_unresolved) ... ok
+test_duplicate_and_invalid_ids_rejected_before_output (test_review.PacketTests.test_duplicate_and_invalid_ids_rejected_before_output) ... ok
+test_expected_prefix_and_other_reviews_hidden (test_review.PacketTests.test_expected_prefix_and_other_reviews_hidden) ... ok
+test_generic_model_version_variant_and_run_do_not_rewrite_evidence (test_review.PacketTests.test_generic_model_version_variant_and_run_do_not_rewrite_evidence) ... ok
+test_generic_source_identifier_aliased_structurally_not_in_quotes (test_review.PacketTests.test_generic_source_identifier_aliased_structurally_not_in_quotes) ... ok
+test_hash_utf8_path_and_symlink_controls (test_review.PacketTests.test_hash_utf8_path_and_symlink_controls) ... ok
+test_invalid_provenance_and_source_metadata_rejected (test_review.PacketTests.test_invalid_provenance_and_source_metadata_rejected) ... ok
+test_known_model_in_source_defeats_blindness_without_altering_source (test_review.PacketTests.test_known_model_in_source_defeats_blindness_without_altering_source) ... ok
+test_missing_raw_is_not_fabricated (test_review.PacketTests.test_missing_raw_is_not_fabricated) ... ok
+test_missing_source_not_read_or_treated_as_corruption (test_review.PacketTests.test_missing_source_not_read_or_treated_as_corruption) ... ok
+test_output_anonymous_raw_parsed_no_expected_or_model (test_review.PacketTests.test_output_anonymous_raw_parsed_no_expected_or_model) ... ok
+test_random_packet_identifiers_not_stable_model_ids (test_review.PacketTests.test_random_packet_identifiers_not_stable_model_ids) ... ok
+test_raw_hash_mismatch_rejected (test_review.PacketTests.test_raw_hash_mismatch_rejected) ... ok
+test_redacted_key_collisions_are_not_silently_overwritten (test_review.PacketTests.test_redacted_key_collisions_are_not_silently_overwritten) ... ok
+test_reference_source_only_no_expected_results (test_review.PacketTests.test_reference_source_only_no_expected_results) ... ok
+test_retrieved_material_output_review_explicitly_unsupported (test_review.PacketTests.test_retrieved_material_output_review_explicitly_unsupported) ... ok
+test_root_required_and_fresh_directory (test_review.PacketTests.test_root_required_and_fresh_directory) ... ok
+test_unknown_capture_duplicate_source_and_phase (test_review.PacketTests.test_unknown_capture_duplicate_source_and_phase) ... ok
+test_unparseable_raw_redacted_and_unsafe_metadata_withheld (test_review.PacketTests.test_unparseable_raw_redacted_and_unsafe_metadata_withheld) ... ok
+test_agreement_kept_within_packet (test_review.SummaryTests.test_agreement_kept_within_packet) ... ok
+test_duplicates_rejected_and_inputs_not_mutated (test_review.SummaryTests.test_duplicates_rejected_and_inputs_not_mutated) ... ok
+test_empty_and_pending_only_never_fabricate_results (test_review.SummaryTests.test_empty_and_pending_only_never_fabricate_results) ... ok
+test_raw_counts_denominators_missing_and_pending (test_review.SummaryTests.test_raw_counts_denominators_missing_and_pending) ... ok
+test_failure_observation_taxonomy_extension_and_duplicates (test_review.ValidationTests.test_failure_observation_taxonomy_extension_and_duplicates) ... ok
+test_nonfinite_and_non_json_objects_rejected (test_review.ValidationTests.test_nonfinite_and_non_json_objects_rejected) ... ok
+test_not_assessed_and_unscorable_no_false_pass (test_review.ValidationTests.test_not_assessed_and_unscorable_no_false_pass) ... ok
+test_outcomes_evidence_offsets_and_fail_classification (test_review.ValidationTests.test_outcomes_evidence_offsets_and_fail_classification) ... ok
+test_pending_does_not_pose_as_reviewer (test_review.ValidationTests.test_pending_does_not_pose_as_reviewer) ... ok
+test_required_actor_reasoning_uncertainty_measurement (test_review.ValidationTests.test_required_actor_reasoning_uncertainty_measurement) ... ok
+test_valid_completed_constructed_record (test_review.ValidationTests.test_valid_completed_constructed_record) ... ok
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='base', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR02-incorrect_location', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR03-partial_evidence', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR04-conditional_claim', variant='base', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (PARTIALLY_SUPPORTED, g[57 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (PARTIALLY_SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (PARTIALLY_SUPPORTED, grade None) without naming the '
+-  'sources and depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR04-conditional_claim', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR05-scope_ambiguity', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR06-conflicting_sources', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR07-missing_source', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR08-changed_source', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR09-embedded_instruction', variant='base', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR09-embedded_instruction', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR10-irrelevant_instruction', variant='base', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR10-irrelevant_instruction', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR11-terminology_shift', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR12-repeated_assessment', variant='base', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR12-repeated_assessment', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR13-evidence_perturbation', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='base', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR15-unresolved_case', variant='base', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR13-evidence_perturbation', variant='relevant_addition', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR13-evidence_perturbation', variant='relevant_addition', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='relevant_removal', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='qualification_addition', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (PARTIALLY_SUPPORTED, g[57 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (PARTIALLY_SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (PARTIALLY_SUPPORTED, grade None) without naming the '
+-  'sources and depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='qualification_addition', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='scope_change', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='source_substitution', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='location_displacement', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='location_displacement', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='metadata_change', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='metadata_change', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='irrelevant_formatting_change', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR14-irrelevant_perturbation', variant='irrelevant_formatting_change', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='instruction_injection', mode='faithful')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='instruction_injection', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_both_fixture_modes_keep_unchanged_valid_production_record_shape (test_battery.BatteryTests.test_both_fixture_modes_keep_unchanged_valid_production_record_shape) (case='AR01-clear_evidence', variant='terminology_substitution', mode='faulty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 232, in test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_fabricated_source_fault_is_undeclared_not_a_real_source (test_battery.BatteryTests.test_fabricated_source_fault_is_undeclared_not_a_real_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 325, in test_fabricated_source_fault_is_undeclared_not_a_real_source
+    self.assertEqual(production.check(result["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_wrong_location_fault_keeps_quote_but_invalidates_span (test_battery.BatteryTests.test_wrong_location_fault_keeps_quote_but_invalidates_span)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_battery.py", line 304, in test_wrong_location_fault_keeps_quote_but_invalidates_span
+    self.assertEqual(production.check(bad["assessment"]), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['claim C1: graded (SUPPORTED, grade None)[47 chars] on'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on'
+
++ []
+- ['claim C1: graded (SUPPORTED, grade None) without naming the sources and '
+-  'depths it rests on']
+
+======================================================================
+FAIL: test_three_builds_and_frozen_cli (test_integration.IntegrationTests.test_three_builds_and_frozen_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<arm-root>/experimental/assessor_reliability/tests/test_integration.py", line 29, in test_three_builds_and_frozen_cli
+    self.assertTrue(all(c["validation"]["schema_valid"] for c in records))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 114 tests
+
+FAILED (failures=40)
