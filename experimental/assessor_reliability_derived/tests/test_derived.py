@@ -74,10 +74,27 @@ class DerivedFieldRuleTests(unittest.TestCase):
         ruled = apply_derived_rule(report)
         fields = by_field(ruled)
         for field in ("assessment.sources", "assessment.migrations"):
-            self.assertEqual(fields[field]["outcome"], "NOT_ASSESSED")
+            self.assertEqual(fields[field]["outcome"], "DERIVED_OK")
             self.assertEqual(fields[field]["classification"], "DERIVED_WITH_PARENT")
         self.assertEqual(ruled["unplanned_changes"], [])
         self.assertEqual(ruled["change_counts"]["FAIL"], 0)
+
+    def test_excused_move_reads_derived_ok_and_increments_coverage_not_pass(self):
+        # Added 2026-12-02 (v3): an excused derived move is its own state. The derivation check
+        # ran, so it counts in coverage; the field content was not judged, so it is not a PASS.
+        report = pair("S1@v1", "S1@v2", src("S1@v1"), src("S1@v2"))
+        before = report["change_counts"]
+        ruled = apply_derived_rule(report)
+        after = ruled["change_counts"]
+        excused = [c for c in ruled["changed_fields"] if c["outcome"] == "DERIVED_OK"]
+        self.assertEqual(sorted(c["field"] for c in excused), ["assessment.migrations", "assessment.sources"])
+        self.assertEqual(after["DERIVED_OK"], 2)
+        self.assertEqual(after["PASS"], before["PASS"])                  # not added to PASS
+        self.assertEqual(after["NOT_ASSESSED"], before["NOT_ASSESSED"])  # not counted as unrun
+        self.assertEqual(after["scorable_denominator"], after["PASS"] + after["FAIL"])
+        self.assertEqual(after["coverage_count"], after["scorable_denominator"] + 2)
+        self.assertEqual(after["denominator"], before["denominator"])
+        self.assertEqual(ruled["fields"], report["fields"])               # field-rule totals untouched
 
     def test_falsifier_sources_moves_without_citation_fails(self):
         report = pair("S1@v1", "S1@v1", src("S1@v1"), src("S1@vX"))
@@ -117,7 +134,7 @@ class DerivedFieldRuleTests(unittest.TestCase):
                 self.assertIn("assessment.sources", [c["field"] for c in report["unplanned_changes"]])
                 ruled = apply_derived_rule(report)
                 change = by_field(ruled)["assessment.sources"]
-                self.assertEqual(change["outcome"], "NOT_ASSESSED")
+                self.assertEqual(change["outcome"], "DERIVED_OK")
                 self.assertEqual(change["classification"], "DERIVED_WITH_PARENT")
                 decision = next(d for d in ruled["derived_rule"]["decisions"] if d["field"] == "assessment.sources")
                 self.assertEqual(decision["moved_parents"], [key + "[].source"])

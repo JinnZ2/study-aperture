@@ -56,4 +56,27 @@ Checked by hand, without committing either version: the v1 module fails the new 
 
 The v1 limit "Declares only assessment.citation as parent ..." is replaced in code by the v2 limits. v1 stays in the PR history (commit 28af8d7).
 
+## Correction, 2026-12-02 (rule v3): DERIVED_OK
+
+Versions 1 and 2 recorded an excused derived move (a derived field that moved with a parent) as NOT_ASSESSED. That was wrong, and so was PASS:
+- NOT_ASSESSED counts an executed check as unrun. The derivation check does run, so NOT_ASSESSED would break the coverage count that SA-SD-GPT-03 asks for.
+- PASS would claim the field content was judged, and it was not.
+
+Version 3 (`assessor-reliability/derived-fields/3`) records an excused move as its own state, DERIVED_OK. Claude made this call (relayed by the user) on 2026-12-02. In `change_counts`:
+- `DERIVED_OK` counts the excused moves.
+- `coverage_count` is PASS + FAIL + DERIVED_OK, meaning every check that executed.
+- `scorable_denominator` keeps its pilot meaning, PASS + FAIL, so DERIVED_OK stays out of the PASS totals.
+- The field-rule outcomes in `fields` are not touched.
+
+The earlier text in this README that says "NOT_ASSESSED, DERIVED_WITH_PARENT" describes v1 and v2. In v3 the classification is still DERIVED_WITH_PARENT, and the outcome is DERIVED_OK.
+
+Test added: `test_excused_move_reads_derived_ok_and_increments_coverage_not_pass`. It checks five things:
+- The two excused moves read DERIVED_OK.
+- PASS and NOT_ASSESSED are unchanged from the input report.
+- `coverage_count` equals `scorable_denominator` + 2.
+- The denominator is unchanged.
+- The field-rule outcomes are unchanged.
+
+Checked by hand, without committing either version: recording an excused move as NOT_ASSESSED, or as PASS, fails this test and the existing move-with-parent tests (6 failures each).
+
 Agent: Perplexity Computer / Model: Claude Opus 5.5

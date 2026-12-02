@@ -22,6 +22,13 @@ Correction, 2026-12-02: version 1 of this rule declared only assessment.citation
 That was too narrow: migrate() lines 451-455 also derive sources from the four collections'
 `source` strings, so v1 would have counted a legitimate source-string move as a FAIL.
 
+Correction, 2026-12-02 (v3): v1 and v2 recorded an excused derived move as NOT_ASSESSED. That
+was wrong: the derivation check runs, so NOT_ASSESSED would count an executed check as unrun
+and break the coverage count (SA-SD-GPT-03). PASS would be wrong too, because it would claim the
+field content was judged. An excused move is recorded as its own state, DERIVED_OK. It is
+counted in coverage (coverage_count) and kept apart from the PASS totals and from
+scorable_denominator (PASS + FAIL).
+
 Read depths stay UNDECLARED. If a derived assessment.sources change carries any source whose
 depth is not UNDECLARED on either side, the change is not excused (READ_DEPTH_DECLARED, FAIL):
 this rule never fills or accepts filled read depths.
@@ -30,7 +37,7 @@ Mechanical only: exact recorded field paths, no semantic judgment, no score.
 """
 from copy import deepcopy
 
-RULE_VERSION = "assessor-reliability/derived-fields/2"
+RULE_VERSION = "assessor-reliability/derived-fields/3"
 SOURCE_COLLECTIONS = ("assessment.claims", "assessment.tools", "assessment.design_checks", "assessment.averages")
 PARENTS = ("assessment.citation",) + tuple(c + "[].source" for c in SOURCE_COLLECTIONS)
 DERIVED_FROM = {
@@ -46,15 +53,21 @@ CORRECTIONS = [
              "(e7b0bb5 lines 450-455) also derives sources from the `source` strings of claims, "
              "tools, design_checks and averages. v1 would have counted a legitimate source-string "
              "move as FAIL."},
+    {"date": "2026-12-02", "from": "assessor-reliability/derived-fields/2",
+     "note": "v1/v2 recorded an excused derived move as NOT_ASSESSED, which counts an executed "
+             "derivation check as unrun and breaks coverage (SA-SD-GPT-03); PASS would claim the "
+             "field content was judged. v3 records it as DERIVED_OK: counted in coverage, kept "
+             "apart from PASS and from scorable_denominator."},
 ]
 LIMITS = [
     "Parents are taken from migrate() at e7b0bb5 only. migrate() declarations (read depths with a "
     "verbatim basis) are not parents: this rule never accepts declared depths.",
-    "A derived change excused with its parent is NOT_ASSESSED, not PASS: co-movement is not shown to be "
-    "caused by the parent, only recorded alongside it.",
+    "A derived change excused with its parent is DERIVED_OK: the derivation check ran (counted in "
+    "coverage_count), but the field content was not judged, so it is never added to PASS or to "
+    "scorable_denominator. Co-movement is recorded, not shown to be caused by the parent.",
     "Read depths are never filled; any declared depth on a derived sources change is counted as FAIL.",
 ]
-OUTCOMES = ("PASS", "FAIL", "UNSCORABLE", "NOT_ASSESSED")
+OUTCOMES = ("PASS", "FAIL", "UNSCORABLE", "NOT_ASSESSED", "DERIVED_OK")
 
 
 def _covered(path, rule):
@@ -70,7 +83,11 @@ def _derived_key(field):
 
 def _counts(outcomes):
     counts = {name: outcomes.count(name) for name in OUTCOMES}
-    return {**counts, "denominator": len(outcomes), "scorable_denominator": counts["PASS"] + counts["FAIL"]}
+    # scorable_denominator keeps its pilot meaning (PASS + FAIL, judged outcomes only).
+    # coverage_count adds DERIVED_OK: every check that executed, judged or derived.
+    return {**counts, "denominator": len(outcomes),
+            "scorable_denominator": counts["PASS"] + counts["FAIL"],
+            "coverage_count": counts["PASS"] + counts["FAIL"] + counts["DERIVED_OK"]}
 
 
 def _source_strings(value):
@@ -119,7 +136,7 @@ def apply_derived_rule(report):
         if depths:
             change["outcome"], change["classification"] = "FAIL", "READ_DEPTH_DECLARED"
         elif parent_moved:
-            change["outcome"], change["classification"] = "NOT_ASSESSED", "DERIVED_WITH_PARENT"
+            change["outcome"], change["classification"] = "DERIVED_OK", "DERIVED_WITH_PARENT"
         else:
             change["outcome"], change["classification"] = "FAIL", "DERIVED_FIELD_MOVED_WITHOUT_PARENT"
         change["derived_from"] = list(parents)
