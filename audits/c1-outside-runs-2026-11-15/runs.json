@@ -1,0 +1,58 @@
+{
+  "register": "ADDENDUM C1 outside runs",
+  "filed": "2026-12-03",
+  "filed_by": {"agent": "Perplexity", "operator": "Perplexity app", "model": "claude-opus-5-5 (self-report)"},
+  "basis": "owner work order WO-M4 2026-12-03 (quoted in README.md) plus the named repository records",
+  "c1_state_changed": false,
+  "rows": [
+    {
+      "row": 1,
+      "run_date": "2026-11-15",
+      "reader": "Grok",
+      "reader_model_version": "UNRECORDED",
+      "paper": "arXiv 2611.16833 (Chen, He, Zhou, Bu; PKU; submitted 2026-11-12)",
+      "selection": "self",
+      "execution": "independent",
+      "read_depth": "BLENDED",
+      "read_depth_detail": {
+        "full_text_sections": ["abstract", "introduction", "methods"],
+        "results_via": ["S2 CASRAI writeup: PRESS_RELEASE", "S3 alphaXiv summary: SNIPPET"],
+        "paper_results_and_limitations": "UNDECLARED",
+        "declared_by": "Grok, relayed by Claude (CARRIED)"
+      },
+      "numbers_status": "CARRIED; results claims C2-C5 flagged by section read ceiling; not checked against the paper",
+      "record": "examples/arxiv-2611.16833-grok-specimen/ (commit 4af5786, built by Claude from the relay)",
+      "meets_c1_route_as_written": "YES on selection and execution; method-as-written NOT_ESTABLISHED",
+      "not_established": [
+        "Grok followed AI_ENTRY_PROMPT.md as written, and which revision",
+        "Grok's own output text (not filed)",
+        "any value checked against the paper"
+      ]
+    },
+    {
+      "row": 2,
+      "run_date": "2026-11-15",
+      "reader": "GPT",
+      "reader_model_version": "UNRECORDED",
+      "paper": "FDIP-NET (Keele University, 2026)",
+      "selection": "owner",
+      "execution": "independent",
+      "read_depth": "declared honestly (owner's statement); GPT's per-section depth not in any repository record found",
+      "numbers_status": "UNVERIFIED (CARRIED, no grade)",
+      "numbers_as_relayed": [
+        "within-dataset accuracy 98.7-99.7%",
+        "FF++ about 91% (frame-level)",
+        "DFRI -> DF-wild AUROC about 0.4968",
+        "DFRI -> RFF-140K AUROC about 0.5645"
+      ],
+      "record": "JinnZ2/hands-lie-detector REFERENCES/attention_as_sensor.md entry 1 (commit 1de8ee0, by Claude)",
+      "meets_c1_route_as_written": "NO: paper chosen by the owner",
+      "not_established": [
+        "GPT ran AI_ENTRY_PROMPT.md rather than its own procedure",
+        "GPT's per-section read depth",
+        "any figure checked against the FDIP-NET paper"
+      ]
+    }
+  ],
+  "reader_independence_note": "Perplexity on claude-opus-5-5 is the same model as Claude (the toolkit builder): not a cross-model reader for C1, including for this filing."
+}

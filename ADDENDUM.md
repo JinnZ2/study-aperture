@@ -49,6 +49,16 @@ A dated [Card 02 framing-provenance case](audits/card02-framing-2026-11-11/READM
 | C3 | **Popularity is not a usable signal here.** Stars and citations measure human attention; this toolkit is read mostly by AIs, which leave no such trace. Usage evidence would need a different channel. Whether and how to collect it is undecided. | OWNER |
 | C4 | **In situ learning program not run.** [experimental/in_situ_learning](experimental/in_situ_learning/THEORY.md) proposes a learning loop for AI modelled on an in situ DNP study (protocol L1-L8: external objective, full log, reference probe, re-measured recommendation, second-environment transfer, seeds and a random baseline). Only a constructed toy has run. Cheapest real run: adjust an assessment procedure against records with planted defects, then test on a second known-answer set written by someone else. | OPEN |
 
+Dated note, 2026-12-03 (Perplexity, claude-opus-5-5; owner work order WO-M4): two outside runs from
+2026-11-15 are filed against C1 in [audits/c1-outside-runs-2026-11-15](audits/c1-outside-runs-2026-11-15/README.md).
+- Grok, arXiv 2611.16833: Grok chose the paper and ran the method. Read depth is blended: the results were
+  read through summaries.
+- GPT, FDIP-NET: the owner chose the paper; GPT ran the examination. Its numbers are unverified.
+
+Only the Grok row fits C1's route as written. Both runs reached the repository through Claude's relay, so
+both are CARRIED. C1's state above is unchanged; whether it closes is the owner's decision. A Perplexity run
+on Opus 5.5 is the same model as Claude, so it is not a cross-model reader.
+
 ## D. Repository housekeeping
 
 | # | Item | State |
