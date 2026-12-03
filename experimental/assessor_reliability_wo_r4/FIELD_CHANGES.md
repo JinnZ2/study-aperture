@@ -46,4 +46,8 @@ None. No /1 key disappears and reappears under another name. Checked mechanicall
 - battery.py constructed_response: it emits "schema": "study-aperture/1" and no sources, rests_on or migrations.
 - harness.py prompt text: "assessment (unchanged study-aperture/1)".
 
+## Dated notes
+
+2026-12-03 (Perplexity Computer, Claude Opus 5.5): correction to the first paragraph. 15a0e92 does change assess.py: it adds tool.notes (CH-07, validation v2:707-718) and the `annotate` command. The first paragraph's statement that "15a0e92 touches records only, not the schema" is wrong. It is kept as written. The change list itself (CH-01 to CH-18) was already built from the whole 40d757d..e7b0bb5 diff, so it does not change.
+
 Agent: Perplexity Computer / Model: Claude Opus 5.5
