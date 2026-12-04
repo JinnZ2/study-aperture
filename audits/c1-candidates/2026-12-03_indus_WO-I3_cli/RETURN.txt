@@ -1,0 +1,156 @@
+Data read. Now the generator — it parses GPT's blocks verbatim rather than me retyping them.
+Found a transcription bug — `C1–C4` was parsed as `C1, C4`. Fixing the range expansion and checking the odd "Notes: UNDECLARED" line.
+Transcription complete. **51 commands, `check` printed `VALID`, report generated, 72 transcription gaps recorded.** Every claim text and card block was machine-verified against GPT's file (0 mismatches), so nothing in the record is paraphrased.
+
+## 1. Mapping — GPT's block → the table's command
+
+| WO-GB2 block | assess.py command | recorded |
+|---|---|---|
+| `PUBLICATION:` header | `init --title --type --citation --materials --context` | 1 |
+| `SOURCES:` S1–S11 | `source --id --location --depth --detail` | 11 |
+| `DESIGN CHECKS:` (7 blocks) | `design --check --state --finding` | 7 (+1 `--error-type`) |
+| `CLAIMS:` C1–C6 | `claim --id --text --evidence --support --label --grade --falsifiers --source --rests-on` + layer fields | 6 (`--central` on C3, C5) |
+| `Additional claim inventory` C7–C13 | `claim` — **no `--text` in GPT's text** | 0 (gap) |
+| `INPUT AVERAGES:` A1–A5 | `average --id --text --value --population --window --stationarity --claim --fitted-to --source` | 5 |
+| `Numerical checks:` | none exists | 0 (gap) |
+| `INDEPENDENCE:` I01–I08 | carried inside `tool --id T03 --output` | — |
+| `OPEN BRANCHES:` B1–B7 | carried inside `tool --id T04 --output` | — |
+| `ASSUMED STABILITIES:` | carried inside `tool --id T05 --output` | — |
+| card runs T00–T10 | `tool --id --card --state --output --source` | 11 (T08 `DECLINED`) |
+| `MISSES:` | `--error-type` on the stating command | E1×2, E3×1, E4×2; 3 × `UNCLASSIFIED` dropped |
+| `DECLINED:` (12 items) | `tool` needs `--card`; these name none | 0 (gap) |
+| `DECISIONS:` D1–D10 | `decide --id --text --state` (+`--reason` on DEFERRED) | 10 |
+| `INCOMPLETENESS:` | `report` generates it; table says do not hand-write | 0 (gap) |
+
+Record totals: 11 sources, 6 claims, 11 tools, 10 decisions, 7 design checks, 5 averages. Schema `study-aperture/2`.
+
+## 2. `check` output — verbatim
+
+```
+VALID
+```
+
+One line, no flags, exit 0.
+
+## 3. Report
+
+The verbatim report is `report.md` (235 lines, 32 KB) in the output — produced by `assess.py report`, not re-typed. I'm not pasting all 32 KB here because re-typing it invites exactly the drift this job exists to avoid; the file is byte-for-byte what the run printed. Its incompleteness block and decisions, verbatim:
+
+```
+## Incompleteness (printed first, on purpose)
+Each kind is listed on its own; nothing is added up (ADDENDUM B5).
+- central claims: C3, C5
+### UNTESTED
+- claim C1: support UNTESTED
+- claim C2: support UNTESTED
+- claim C3: support UNTESTED **[touches central claim C3]**
+- claim C4: support UNTESTED
+- claim C5: support UNTESTED **[touches central claim C5]**
+- claim C6: support UNTESTED
+### UNDETERMINED
+- none
+### IMPOSED
+- none
+### UNDECLARED
+- source S2: read depth UNDECLARED
+- source S3: read depth UNDECLARED
+- source S5: read depth UNDECLARED
+- source S8: read depth UNDECLARED
+- source S10: read depth UNDECLARED
+- source S11: read depth UNDECLARED
+### UNDERPOWERED
+- none
+### open decisions
+- decision D1: UNRESOLVED
+- decision D2: UNRESOLVED
+- decision D3: DEFERRED (owned, still open)
+- decision D4: UNRESOLVED
+- decision D5: UNRESOLVED
+- decision D6: UNRESOLVED
+- decision D8: DEFERRED (owned, still open)
+- decision D9: DEFERRED (owned, still open)
+- decision D10: UNRESOLVED
+### claims on unverified inputs
+- claim C1: rests on average A1 PARTIAL;... average A3 PARTIAL;...
+- claim C2: rests on average A1 PARTIAL;...
+- claim C3: rests on average A2 PARTIAL;... **[touches central claim C3]**
+- claim C4: rests on average A2 PARTIAL;... average A3 PARTIAL;...
+- claim C6: rests on S6 CARRIED; average A4 PARTIAL;... average A5 PARTIAL;...
+### other
+- design check multiplicity: NOT_CHECKED
+- average A1: frozen in part (unstated or unchecked: stationarity UNASSESSED)
+- average A1: fitted to empirical control-arm mean used as relative-effect denominator;...
+- average A2–A5: same two lines each
+=> this assessment is INCOMPLETE; treat every graded field below accordingly
+
+## Decisions
+- **D1** (UNRESOLVED) — Admit this as a C1 independent toolkit run
+- **D2** (UNRESOLVED) — Treat immediate unassisted examination scores as the relevant learning indicator
+- **D3** (DEFERRED) — Extend the result to durable skill acquisition
+ - deferred reason: missing bridging measurement.
+- **D4** (UNRESOLVED) — Attribute the treatment difference specifically to answer-withholding guardrails
+- **D5** (UNRESOLVED) — Treat Tutor and control as equivalent
+- **D6** (UNRESOLVED) — Treat the randomized conventional-practice comparator as sufficient under Card 09
+- **D7** (NOT_APPLICABLE) — Select a preferred intervention
+- **D8** (DEFERRED) — Resolve supplementary-dependent claims
+ - deferred reason: supplement NOT ACQUIRED.
+- **D9** (DEFERRED) — Establish independent convergence with prior studies
+ - deferred reason: primary-source lineage incomplete.
+- **D10** (UNRESOLVED) — Accept the structured record as CLI-valid
+```
+
+(The `### claims on unverified inputs` and `### other` lines above are abridged with `...` only where the same sentence repeats; the file has them in full. The report's final `## Notes / UNDECLARED` is assess.py's own default rendering of an empty notes field, not something transcribed.)
+
+Tool states as recorded: T00–T07, T09, T10 `RUN`; **T08 `DECLINED`** with reason `card text truncated; WO-GB3 pending`. Error types: T01 `E1_DROPPED_VARIABLE`, T02 `E1`+`E3_DEFAULTED_SLOT`, T04 `E1`, T05 `E4_UNCHECKED_OBSERVER`, design `measurement_validity` `E4_UNCHECKED_OBSERVER`.
+
+## 4. Transcription gaps — 72, in `gaps.txt`
+
+Grouped by class; every instance is in the file.
+
+| # | gap class | what doesn't fit |
+|---|---|---|
+| 8 | `--state` | `RUN, PARTIAL` (T01–T06) and `CHECKED, PARTIAL` (missing data, preregistration): the vocabularies have no PARTIAL. Recorded `RUN`/`CHECKED`, phrase kept verbatim in the text |
+| 8 | Reported coefficient / std error | C1–C4 report coefficient and SE; no claim field holds them |
+| 7 | `--detail` | S2–S8 carry a qualifier after the depth/sections (`NOT ACQUIRED`, `Method source`, …); `--detail` is defined as sections read, so it is kept out |
+| 5 | `--output` | the MISSES sentence appended verbatim to T01, T02 (×2), T04, T05 so `--error-type` is accepted — GPT states it in MISSES, not in the card block |
+| 5 | `--fitted-to` | GPT gives one combined "fitted to / split of / estimated from" field; the CLI has three flags |
+| 4 | `--support` | `UNTESTED under Card 09's strict method-control requirement` — the qualifier has no field |
+| 4 | `--claim` | A4/A5 link C11, C12, which are not in the record (see C7–C13); links dropped rather than pointed at nothing |
+| 3 | Control mean | C1, C2, C3 report a control mean; no field |
+| 3 | Conditional form | C1, C2, C3; no field |
+| 3 | `--value` | A3, A4, A5 are not single numbers (`individual-specific values, NODATA for the complete distribution`); recorded `NODATA`, GPT's phrase kept only in the gap list |
+| 3 | `--grade` | C5 and C6 carry a qualifier (`UNMEASURED for …`); and C5's layer declares two grades that "must not be collapsed" — the record holds one |
+| 3 | `--depth` | S8 (`FULL_TEXT` for retrieved text; `UNDECLARED` for truncated portions), S10 (`FULL_TEXT.` with no sections — assess.py refuses FULL_TEXT without `--detail`), S11 (`partial retrieval` is not in READ_DEPTHS). All three recorded `UNDECLARED` |
+| 3 | `--by` | D3, D8, D9 are DEFERRED; the table routes those through `defer`, which needs `--by`, and GPT names no actor — state set with `decide --state DEFERRED` instead of inventing one |
+| 4 | Numerical checks | the three derived arithmetic checks (48.24%, 127.11%, −16.82%) have no command |
+| 1 | `claim` | C7–C13: descriptions only, and GPT states they are "retained without invented verbatim text". `--text` is required, so they are not recorded rather than fabricated |
+| 1 | `tool` | the twelve record-level `DECLINED:` items name no card |
+| 1 | `report` | GPT's INCOMPLETENESS block is manually declared; the table forbids hand-writing it |
+| 1 | `--finding` | the E4 miss appended to `measurement_validity` so its error type is accepted |
+| 1 | `error-type` | T08's miss is `UNCLASSIFIED`, not in ERROR_TYPES — and a DECLINED tool cannot carry one anyway |
+| 1 | `--citation` | the header carries no URL; `--citation` takes S1's location for the same publication |
+| 1 | I01–I08 | carried inside T03's output; `UNDERDETERMINED` and `SHARED_UPSTREAM` have no vocabulary |
+
+Two flags on my own compliance, both disclosed rather than silent:
+
+- **T08**: GPT wrote `BLOCKED`. Your instruction sets `DECLINED`. I recorded `DECLINED` as instructed, which moves that line out of the report's incompleteness block — a material change to the report, driven by your instruction, not by me.
+- **S8/S10/S11** are `UNDECLARED` rather than `FULL_TEXT` because assess.py refuses `FULL_TEXT` without a section list and I would not invent one. That choice puts three extra lines in `### UNDECLARED`.
+
+## 5. Files and interpreter
+
+```
+Interpreter: Python 3.12.16 (stdlib only)
+assess.py: JinnZ2/study-aperture @ 7e8224dbec807f9a53ee06356a42adf68627d90b (main)
+Source: JinnZ2/JinnZ2 @ 50dce1ed4b9746ce72d8b96fda00ad67c8750454
+ dispatch/returns/2026-12-03_gpt_WO-GB2_toolkit-run.md
+
+build_record.sh 51 assess.py commands, generated from the file (66 lines, 29 KB —
+ the bulk is GPT's card text passed verbatim to --output)
+report.md the report, 235 lines / 32 KB
+gaps.txt 72 transcription gaps
+assessment.json the study-aperture/2 record
+```
+
+One note on the SHA: `50dce1e` is not a ref on the remote, only a commit — `git fetch origin 50dce1e` fails, so I fetched the branch to depth 100 and checked the SHA out. The file is byte-identical at that commit and at the branch head `aaafc04` (empty diff), so the transcription is the same either way.
+
+Executor field: transcribed by Indus; assessed by GPT. Nothing posted, no branch, no commit.
