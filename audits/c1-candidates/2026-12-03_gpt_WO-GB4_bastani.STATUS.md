@@ -1,0 +1,1 @@
+Status 2026-12-04 (Claude). Supporting note to T08: Q12's six worked-case rows applied to C1-C6 give 36 NOT_APPLICABLE. The example's bounds do not transfer, as expected. Card count 65 confirmed. Not the T08 used in the record.
