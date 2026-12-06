@@ -1,0 +1,202 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Hossain, Yousefi, Lim (Univ. of Central Florida), Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus (arXiv 2609.22512v1, 18 Sep 2026)",
+  "pub_type": "EMPIRICAL",
+  "citation": "arXiv:2609.22512v1, https://arxiv.org/pdf/2609.22512",
+  "materials": "CARRIED: WebFetch extraction 2026-12-06 (a summarizing model's reading; quotes not byte-verified). Three extraction passes over the PDF text (chars 0-100000 twice, 100000-152078 once). The fetch service's stored copy is dated 2026-10-31. No PDF bytes held; no sha256.",
+  "decision_context": "Owner, voice 2026-12-06 14:02: dig into the metrology of the papers behind 'model families' errors are correlated' before measuring the same thing on JinnZ2's own cross-family work orders. Not a verdict on the paper.",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://arxiv.org/pdf/2609.22512",
+      "depth": "CARRIED",
+      "detail": "WebFetch extraction (summarizing model) of the arXiv PDF text, three passes, 2026-12-06",
+      "basis": "the fetch tool returns a model's answer about the page, not the page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Three frontier judges from different providers achieve 91\u201393% accuracy, yet their average error correlation is \u03c1\u00af = 0.56",
+      "evidence_location": "sec. 1; sec. 4.2 Table 1 row GPT+Claude+Grok (RewardBench) 0.56 [0.42, 0.68]; App. E.1 n_eff = 1.41",
+      "support": "UNTESTED",
+      "measurand": "mean off-diagonal of a Ledoit-Wolf-shrunk correlation matrix of per-item binary error indicators (estimator not named in the extract) for GPT-5.6-sol, Claude Opus 5, Grok 4.5 on a 1,195-pair RewardBench v2 subset",
+      "grade": "UNDECLARED",
+      "falsifiers": "re-labelling RewardBench items by independent annotators and recomputing: if the shared errors sit on mislabelled items, rho falls; another benchmark or date (the authors say estimates may not transfer)",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Judges from different providers are about as correlated as judges from the same provider.",
+      "evidence_location": "sec. 1; rests on Table 8 cross-provider frontier 0.42 [0.33, 0.51] vs Table 7 Gemini (3) 0.42 [0.32, 0.51]",
+      "support": "UNTESTED",
+      "measurand": "difference between cross-provider and within-provider mean error correlation",
+      "grade": "UNDECLARED",
+      "falsifiers": "within-provider banks for providers other than Google; App. M.2: 'Within-provider frontier dependence can therefore be estimated directly only for the Gemini judges.'",
+      "label": "DERIVED",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C3",
+      "text": "the ten judges only provide roughly as much statistical information as 3.5 independent judges",
+      "evidence_location": "abstract; sec. 4.1 (3.51); Eq. 2 n_eff = n / (1 + (n - 1) \u03c1\u00af)",
+      "support": "UNTESTED",
+      "measurand": "variance-effective number of judges under one shared (mean) pairwise correlation",
+      "grade": "UNDECLARED",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "In up to 28% of our comparisons, ignoring shared errors leads to the conclusion that one system is significantly",
+      "evidence_location": "abstract (truncated in the extract); sec. 4.1: 'In 28% of panels, therefore, the pooled test reports significance while the pair-based test does not.'; Fig. 2A: 5,000 resampled 100-pair panels drawn with overlap from 250 Focus and 233 Factuality pairs",
+      "support": "UNTESTED",
+      "measurand": "share of resampled panels where a test treating all votes as independent is significant and a pair-level test is not",
+      "grade": "UNDECLARED",
+      "falsifiers": "the share depends on the chosen panel size and pool; a different panel size gives a different share",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T1",
+      "card": "03",
+      "state": "RUN",
+      "output": "C2 compares cross-provider dependence with within-provider dependence, but the within-provider side is one provider (Gemini, three judges; App. M.2). 'Same provider' in sec. 1 generalizes from one provider. Route: UNDERDETERMINED for providers other than Google.",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "error_types": [
+        "E3_DEFAULTED_SLOT"
+      ]
+    },
+    {
+      "id": "T2",
+      "card": "07",
+      "state": "RUN",
+      "output": "Read depth CARRIED for every claim: the extract is a summarizing model's reading. Two passes disagreed: the first pass on chars 100000-152078 returned 0.56 and the 28% sentence as NOT_STATED; a string search over chars 0-100000 found both in sec. 1, sec. 4.1 and Table 1. Nothing above UNTESTED until the PDF bytes are held and quotes match.",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    },
+    {
+      "id": "T3",
+      "card": "05",
+      "state": "RUN",
+      "output": "Arithmetic recomputed from the carried numbers (recompute.py): n_eff = 1.41 for n = 3, rho = 0.56 is consistent within rounding; n_eff 3.51 for n = 10 implies rho = 0.205; 3.83 for n = 11 implies rho = 0.187. Consistency of the numbers with Eq. 2, not of the measurement.",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Can agreement among Indus, Kimi, GPT, Grok and Claude on a JinnZ2 work-order item be counted as independent evidence?",
+      "state": "UNRESOLVED"
+    },
+    {
+      "id": "D2",
+      "text": "Is a shared deviation from a reference an error shared by the judges, or an error in the reference?",
+      "state": "UNRESOLVED"
+    }
+  ],
+  "notes": "UNDECLARED",
+  "design_checks": [
+    {
+      "check": "measurement_validity",
+      "state": "CHECKED",
+      "finding": "An error is e_ij = 1[v_ij != y*_j] against reference labels; who produced the labels is NOT_STATED beyond 'reference labels' (sec. 3). An item whose reference label is wrong makes every judge that answers it correctly count as wrong together, which raises measured error correlation. The authors name the risk: 'structured label bias could still distort the dependence estimate' (sec. 6). Not separated in the extracted text.",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "error_types": [
+        "E4_UNCHECKED_OBSERVER"
+      ]
+    },
+    {
+      "check": "uncertainty",
+      "state": "CHECKED",
+      "finding": "Percentile 95% CIs from 2,000 pair-bootstrap resamples (Table 1, App. C.4). Frontier three-provider rho = 0.56 [0.42, 0.68]: the interval is wide; its lower end equals the cross-provider point estimate 0.42.",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    },
+    {
+      "check": "preregistration",
+      "state": "CHECKED",
+      "finding": "'preregistered' is used (App. I.3, App. J; and a hypothesis that within-family correlation would exceed across-family) with no registry name, link or date in the extracted text: the claim of preregistration cannot be checked.",
+      "source": "https://arxiv.org/pdf/2609.22512",
+      "error_types": [
+        "E3_DEFAULTED_SLOT"
+      ]
+    },
+    {
+      "check": "missing_data",
+      "state": "CHECKED",
+      "finding": "1,195 RewardBench v2 pairs calibrated; 1,133 answered by every judge in the main bank (62 dropped); UltraFeedback 1,885 of 2,000; PKU-SafeRLHF 635 of 800. How unanswered items were handled in the correlation is NOT_STATED in the extract.",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    },
+    {
+      "check": "selection",
+      "state": "CHECKED",
+      "finding": "A stratified subset of RewardBench v2; strata NOT_STATED in the extract. Frontier model versions and access dates NOT_STATED; App. M.2: 'Proprietary models may change over time, making exact replication less controlled.'",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    },
+    {
+      "check": "multiplicity",
+      "state": "CHECKED",
+      "finding": "No multiple-comparison correction found in the extract (NOT_STATED); many banks x benchmarks x prompt styles are compared.",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    },
+    {
+      "check": "confounding",
+      "state": "CHECKED",
+      "finding": "Position bias is 'the only shared vulnerability evaluated in depth' (sec. 6). Shared training data, shared label error and item difficulty are not separated from 'error dependence' in the extract.",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    }
+  ],
+  "averages": [
+    {
+      "id": "A1",
+      "text": "mean pairwise error correlation, three-provider frontier bank",
+      "population": "GPT-5.6-sol, Claude Opus 5, Grok 4.5 on a 1,195-pair stratified RewardBench v2 subset",
+      "window": "one evaluation; access dates NOT_STATED",
+      "stationarity": "UNASSESSED",
+      "claims": [
+        "C1"
+      ],
+      "value": "0.56",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    },
+    {
+      "id": "A2",
+      "text": "mean pairwise error correlation, cross-provider frontier vs Gemini within-provider",
+      "population": "cross-provider frontier judges vs three Gemini judges, RewardBench",
+      "window": "one evaluation; access dates NOT_STATED",
+      "stationarity": "UNASSESSED",
+      "claims": [
+        "C2"
+      ],
+      "value": "0.42",
+      "source": "https://arxiv.org/pdf/2609.22512"
+    }
+  ]
+}
