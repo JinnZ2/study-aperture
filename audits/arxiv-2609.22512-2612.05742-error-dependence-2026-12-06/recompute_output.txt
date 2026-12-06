@@ -1,0 +1,12 @@
+A1 three-provider frontier bank: n=3, rho=0.56 -> n_eff (App. E.1 says 1.41)                   stated  1.41  got 1.4151  MATCH [1.4085, 1.4218]
+A2 ten-judge open bank: n_eff 3.51 -> implied rho (paper elsewhere: ~0.21, NOT byte-verified)  stated  0.21  got 0.2054  MATCH
+A3 mixed eleven-judge bank: n_eff 3.83 -> implied rho (no rho stated to compare)               stated     -  got 0.1872  COMPUTED
+A4 bound: n=3, rho=1 -> n_eff 1                                                                stated     1  got 1.0000  MATCH
+B1 Table 11 ICLR 2021: LLM/human error-correlation ratio                                       stated     -  got 2.8182  COMPUTED
+B1 Table 11 ICLR 2022: LLM/human error-correlation ratio                                       stated     -  got 2.0870  COMPUTED
+B1 Table 11 NeurIPS 2022: LLM/human error-correlation ratio                                    stated     -  got 3.9333  COMPUTED
+B1 Table 11 NeurIPS 2023: LLM/human error-correlation ratio                                    stated     -  got 3.5333  COMPUTED
+B1 Table 11 ICLR 2025: LLM/human error-correlation ratio                                       stated     -  got 2.2857  COMPUTED
+B1 Table 11 ICML 2025: LLM/human error-correlation ratio                                       stated     -  got 2.2500  COMPUTED
+B2 'two to four times': minimum ratio (stated as 'two')                                        stated     2  got 2.0870  MATCH
+B3 'two to four times': maximum ratio (stated as 'four')                                       stated     4  got 3.9333  MATCH
