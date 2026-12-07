@@ -1,0 +1,152 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Knight & Leveson, An Experimental Evaluation of the Assumption of Independence in Multiversion Programming (IEEE TSE, 1986)",
+  "pub_type": "EMPIRICAL",
+  "citation": "IEEE Transactions on Software Engineering SE-12(1), 1986, 96-109",
+  "materials": "CARRIED: WebFetch summaries of a third-party summary page (P1), the authors' NASA progress report UVA/528243/CS87/101 (P2, scanned, garbled in places), the authors' reply to critics (P3), and a survey (P4). The TSE paper itself and Brilliant, Knight, Leveson (fault analysis) not read.",
+  "decision_context": "Owner: what made independently written versions fail together: frame, training, spec, or something else? Bears on the families' decorrelation test (JinnZ2 tools/family_dependence) and the sealed build (tools/sealed_build).",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf",
+      "depth": "CARRIED",
+      "detail": "third-party summary with a critique section",
+      "basis": "fetch-tool summary"
+    },
+    {
+      "id": "S2",
+      "location": "https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf",
+      "depth": "CARRIED",
+      "detail": "authors' progress report, Sec. I-VIII",
+      "basis": "fetch-tool summary of a scanned PDF"
+    },
+    {
+      "id": "S3",
+      "location": "https://www.cs.washington.edu/homes/leveson/critics.pdf",
+      "depth": "CARRIED",
+      "detail": "authors' reply to critics",
+      "basis": "fetch-tool summary"
+    },
+    {
+      "id": "S4",
+      "location": "https://arxiv.org/pdf/1409.7324",
+      "depth": "CARRIED",
+      "detail": "Sec. 3.1, 5.1",
+      "basis": "fetch-tool summary"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "27 versions of a program were prepared independently from the same specification",
+      "evidence_location": "Abstract; 27 senior and graduate students (9 UVA, 18 UCI), 0 to 10+ years experience; one million random tests; failure = any discrepancy from an oracle in 241 values",
+      "support": "UNTESTED",
+      "measurand": "coincident failures across versions on the same input, against an independence model",
+      "grade": "UNDECLARED",
+      "label": "OBSERVED",
+      "source": "https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C2",
+      "text": "versions will not fail independently (null of independence rejected)",
+      "evidence_location": "Experimental Results: alpha 0.01, z = 100.55; two versions failed together on one input 551 times; eight together, twice",
+      "support": "UNTESTED",
+      "measurand": "observed vs expected count of jointly failing inputs",
+      "grade": "UNDECLARED",
+      "label": "DERIVED",
+      "source": "https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "it is sensitivity to special cases in the input that causes coincident failures",
+      "evidence_location": "Sec. IV p.6: 45 faults in 27 programs; 'various different and apparently unrelated faults were triggered by the same special situation in the input'; 'None of the faults that we observed was attributable to any aspect of the development environment'",
+      "support": "UNTESTED",
+      "measurand": "which inputs trigger the jointly failing faults, and whether the faults are alike in code",
+      "grade": "UNDECLARED",
+      "falsifiers": "a fault-by-fault analysis showing the shared failures trace to one spec ambiguity or one taught method",
+      "label": "DERIVED",
+      "source": "https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf",
+      "rests_on": [
+        {
+          "source": "S2",
+          "depth": "CARRIED"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "the relationship is in the functions computed by the paths taken for that input",
+      "evidence_location": "reply: the faults behind coincident failures are 'seemingly unrelated on the surface, sometimes occurring in totally unrelated parts of the programs'",
+      "support": "UNTESTED",
+      "measurand": "a property of the problem (hard inputs), not of the authors",
+      "grade": "UNDECLARED",
+      "label": "DERIVED",
+      "source": "https://www.cs.washington.edu/homes/leveson/critics.pdf",
+      "rests_on": [
+        {
+          "source": "S3",
+          "depth": "CARRIED"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T1",
+      "card": "03",
+      "state": "RUN",
+      "output": "Eckhardt & Lee 1985 (via S3, S4): if some inputs are harder for everyone, independently written versions still fail together on them; independence of authors does not give independence of failures. Littlewood & Miller 1989: diversity of method, not just of authors, can lower it. Both models CARRIED, not read.",
+      "source": "https://arxiv.org/pdf/1409.7324"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "For the families' decorrelation test: are shared misses from hard items (Eckhardt-Lee), from a shared key or spec (the oracle risk), or from shared training? The design must vary each separately to tell them apart.",
+      "state": "UNRESOLVED"
+    }
+  ],
+  "notes": "UNDECLARED",
+  "design_checks": [
+    {
+      "check": "reference",
+      "state": "CHECKED",
+      "finding": "The oracle is an existing FORTRAN program converted to Pascal; its equivalence check is not described in the summary. A wrong oracle on an input makes every correct version 'fail' together there: the same shared-key failure found in the families' measurement (JinnZ2 family_dependence, CHECKS M1).",
+      "source": "https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf",
+      "error_types": [
+        "E4_UNCHECKED_OBSERVER"
+      ]
+    },
+    {
+      "check": "population",
+      "state": "CHECKED",
+      "finding": "All authors were students from two universities; the authors concede it and answer 'it is not intuitively obvious that fewer coincident failures would be the result'. Training similarity was not measured, so 'same training' is neither shown nor excluded as a cause.",
+      "source": "https://www.cs.washington.edu/homes/leveson/critics.pdf"
+    },
+    {
+      "check": "specification",
+      "state": "CHECKED",
+      "finding": "One shared specification, which the authors call 'a pure requirements specification' with no algorithms. Spec ambiguity as a cause is not reported in the sources read (it is a common reading; Claude repeated it by voice on 2026-12-07 without a source).",
+      "source": "https://www.cs.washington.edu/homes/leveson/critics.pdf"
+    },
+    {
+      "check": "method_diversity",
+      "state": "CHECKED",
+      "finding": "Students were free to use any technique; method was neither controlled nor varied on purpose. Littlewood & Miller 1989 (via S4 Sec. 5.1) model forced diversity of development methods as the lever.",
+      "source": "https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf"
+    }
+  ]
+}
