@@ -12,6 +12,7 @@ P1="https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf"
 P2="https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf"
 P3="https://www.cs.washington.edu/homes/leveson/critics.pdf"
 P4="https://arxiv.org/pdf/1409.7324"
+P5="https://libraopen.library.virginia.edu/bitstreams/d8555996-531c-43f9-b9a7-b1c660091082/download"
 $A init --file $F --title "Knight & Leveson, An Experimental Evaluation of the Assumption of Independence in Multiversion Programming (IEEE TSE, 1986)" \
   --type EMPIRICAL --citation "IEEE Transactions on Software Engineering SE-12(1), 1986, 96-109" \
   --materials "CARRIED: WebFetch summaries of a third-party summary page (P1), the authors' NASA progress report UVA/528243/CS87/101 (P2, scanned, garbled in places), the authors' reply to critics (P3), and a survey (P4). The TSE paper itself and Brilliant, Knight, Leveson (fault analysis) not read." \
@@ -20,6 +21,7 @@ $A source --file $F --id S1 --location "$P1" --depth CARRIED --detail "third-par
 $A source --file $F --id S2 --location "$P2" --depth CARRIED --detail "authors' progress report, Sec. I-VIII" --basis "fetch-tool summary of a scanned PDF"
 $A source --file $F --id S3 --location "$P3" --depth CARRIED --detail "authors' reply to critics" --basis "fetch-tool summary"
 $A source --file $F --id S4 --location "$P4" --depth CARRIED --detail "Sec. 3.1, 5.1" --basis "fetch-tool summary"
+$A source --file $F --id S5 --location "$P5" --depth CARRIED --detail "Brilliant, Knight & Leveson, UVA TR-86-20 (1986), printed pp.4, 11-13" --basis "read by GPT (WO-X16, WO-X17), not by Claude; listed as its own source on GPT's WO-X18 finding"
 
 $A claim --file $F --id C1 --label OBSERVED --support UNTESTED --grade UNDECLARED --source "$P1" --central \
   --text "27 versions of a program were prepared independently from the same specification" \
