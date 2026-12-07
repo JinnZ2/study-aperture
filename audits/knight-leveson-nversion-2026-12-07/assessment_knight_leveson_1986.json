@@ -33,6 +33,13 @@
       "depth": "CARRIED",
       "detail": "Sec. 3.1, 5.1",
       "basis": "fetch-tool summary"
+    },
+    {
+      "id": "S5",
+      "location": "https://libraopen.library.virginia.edu/bitstreams/d8555996-531c-43f9-b9a7-b1c660091082/download",
+      "depth": "CARRIED",
+      "detail": "Brilliant, Knight & Leveson, UVA TR-86-20 (1986), printed pp.4, 11-13",
+      "basis": "read by GPT (WO-X16, WO-X17), not by Claude; listed as its own source on GPT's WO-X18 finding"
     }
   ],
   "claims": [
