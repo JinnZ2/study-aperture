@@ -59,10 +59,26 @@ for us (PROPOSED)    candidate evidence for family_dependence: shared misses gat
                      or ambiguous
 ```
 
+After WO-X17 (GPT, Kimi, Indus, Grok read the corrections; CARRIED, not read by Claude):
+
+```text
+gate                 all four: "|| true" is gone and an invalid record stops the build (GPT, Kimi, Indus each
+                     injected one). Indus: an over-graded claim was only FLAGGED; build.sh now checks with --strict,
+                     so FLAGGED stops it too
+spec ambiguity       GPT: the direct 1986 source, UVA TR-86-20 printed pp.11-13 (Brilliant, Knight & Leveson), names
+                     incomplete prescription of REALCOMPARE's operands as one contributor to floating-point
+                     difficulties. "Not reported in the sources read" stays true of Claude's sources and is now set
+                     beside it in the record; it was a read the earlier README left out
+failure definition   GPT: a failure is a discrepancy in the 241 Boolean outputs OR a fatal exception (TR-86-20 p.4)
+generator scope      Kimi: build.sh regenerates the record before checking, so it catches generation errors, not
+                     corruption of a stored file
+```
+
 Run: `bash audits/knight-leveson-nversion-2026-12-07/build.sh` from the repository root.
 
 Sources: [KTH summary](https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf) ·
 [NASA NAG-1-605 report](https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf) ·
 [Reply to critics](https://www.cs.washington.edu/homes/leveson/critics.pdf) ·
 [Baudry & Monperrus survey](https://arxiv.org/pdf/1409.7324) ·
-[KTH 2026 replication](https://arxiv.org/abs/2606.20158)
+[KTH 2026 replication](https://arxiv.org/abs/2606.20158) ·
+[UVA TR-86-20, via GPT](https://libraopen.library.virginia.edu/bitstreams/d8555996-531c-43f9-b9a7-b1c660091082/download)

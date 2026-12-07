@@ -58,7 +58,7 @@ cards routed by DEFAULT for type EMPIRICAL: 00, 01, 02, 03, 04, 05, 06, 07, 08, 
   - finding: All authors were students from two universities; the authors concede it and answer 'it is not intuitively obvious that fewer coincident failures would be the result'. Training similarity was not measured, so 'same training' is neither shown nor excluded as a cause.
   - source: https://www.cs.washington.edu/homes/leveson/critics.pdf
 - **specification** (CHECKED)
-  - finding: One shared specification, which the authors call 'a pure requirements specification' with no algorithms. Spec ambiguity as a cause is not reported in the sources read (it is a common reading; Claude repeated it by voice on 2026-12-07 without a source).
+  - finding: One shared specification, which the authors call 'a pure requirements specification' with no algorithms. Spec ambiguity as a cause is not reported in the sources Claude read. GPT (WO-X16, WO-X17; CARRIED, not read by Claude): Brilliant, Knight & Leveson, UVA TR-86-20 (1986), printed pp.11-13, name incomplete prescription of the operands to REALCOMPARE (left open on purpose to allow diverse methods) and programmer misunderstanding as two contributors to floating-point difficulties; a specification choice that can make comparisons differ, not shown to cause all coincident failures. The 2026 agent replication (arXiv 2606.20158, CARRIED) also finds failures where the spec is ambiguous.
   - source: https://www.cs.washington.edu/homes/leveson/critics.pdf
 - **method_diversity** (CHECKED)
   - finding: Students were free to use any technique; method was neither controlled nor varied on purpose. Littlewood & Miller 1989 (via S4 Sec. 5.1) model forced diversity of development methods as the lever.
@@ -66,7 +66,7 @@ cards routed by DEFAULT for type EMPIRICAL: 00, 01, 02, 03, 04, 05, 06, 07, 08, 
 
 ## Claims
 - **C1** [OBSERVED] (UNTESTED) — 27 versions of a program were prepared independently from the same specification
-  - evidence location: Abstract; 27 senior and graduate students (9 UVA, 18 UCI), 0 to 10+ years experience; one million random tests; failure = any discrepancy from an oracle in 241 values
+  - evidence location: Abstract; 27 senior and graduate students (9 UVA, 18 UCI), 0 to 10+ years experience; one million random tests; failure = a discrepancy from an oracle in the 241 Boolean outputs, or a fatal exception (TR-86-20 p.4, GPT WO-X16 E2 and WO-X17, CARRIED)
   - measurand: coincident failures across versions on the same input, against an independence model
   - grade: UNDECLARED
   - source: https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf
