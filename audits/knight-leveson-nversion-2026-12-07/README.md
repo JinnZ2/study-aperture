@@ -39,9 +39,30 @@ follow-up located    Brilliant, Knight & Leveson, Analysis of Faults in an N-Ver
 "spec ambiguity"     "not reported as a cause" upheld for the sources held (Grok, GPT)
 ```
 
+After Kimi's WO-X16 read (same record; CARRIED, not read by Claude):
+
+```text
+build gate           build.sh ended its check with "|| true": a violation could not fail the build. Removed;
+                     check exits 1 only on violations, so INCOMPLETE still passes and INVALID now stops it
+Brilliant 1990       abstract close: "minor differences in the software development environment would not have a
+                     major impact in reducing the incidence of faults that cause correlated failures". It is this
+                     audit's own named falsifier (the fault-by-fault analysis not read); read at abstract level only
+                     (IEEE paywall)
+fault groups         8 similar-fault groups; widest fault shared by 4 of 27 versions (Adelard/Bishop tabulation,
+                     secondary)
+replication          arXiv 2606.20158, "N-Version Programming with Coding Agents" (KTH, 2026): the same spec, 48
+                     agent-written versions; 429 coincident failures against 115.36 expected under independence
+                     (z = 29.20); failures gather on LIC 9/14 and LIC 3/10, where the spec is ambiguous under
+                     REALCOMPARE. In the replication, spec ambiguity does show as a cause. "Not reported in the
+                     sources read" stays right for 1986; "does not happen" would be wrong
+for us (PROPOSED)    candidate evidence for family_dependence: shared misses gather where the spec (our key) is hard
+                     or ambiguous
+```
+
 Run: `bash audits/knight-leveson-nversion-2026-12-07/build.sh` from the repository root.
 
 Sources: [KTH summary](https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf) ·
 [NASA NAG-1-605 report](https://ntrs.nasa.gov/api/citations/19870002808/downloads/19870002808.pdf) ·
 [Reply to critics](https://www.cs.washington.edu/homes/leveson/critics.pdf) ·
-[Baudry & Monperrus survey](https://arxiv.org/pdf/1409.7324)
+[Baudry & Monperrus survey](https://arxiv.org/pdf/1409.7324) ·
+[KTH 2026 replication](https://arxiv.org/abs/2606.20158)

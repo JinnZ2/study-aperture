@@ -53,5 +53,5 @@ $A tool --file $F --id T1 --card 03 --state RUN --source "$P4" \
 
 $A decide --file $F --id D1 --state UNRESOLVED \
   --text "For the families' decorrelation test: are shared misses from hard items (Eckhardt-Lee), from a shared key or spec (the oracle risk), or from shared training? The design must vary each separately to tell them apart."
-$A check --file $F || true
+$A check --file $F   # exits 1 only on violations; INCOMPLETE prints and passes. Fail-soft "|| true" removed (Kimi, WO-X16 E5)
 $A report --file $F > $D/report.md
