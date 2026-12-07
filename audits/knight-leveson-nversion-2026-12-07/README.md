@@ -25,6 +25,20 @@ for us (PROPOSED)           three levers to vary separately: (1) the reference (
                             owner's fourth: the wording of the order (three phrasings, order of exposure counterbalanced)
 ```
 
+After WO-X16 (GPT, Indus, Grok read this record at bb28c01):
+
+```text
+S2 confirmed         GPT reached the NASA report's page (PDF p.9, printed p.6, Sec. IV): 45 faults in 27 programs; unlike
+                     faults triggered by the same special inputs; no fault attributed to the development environment,
+                     scoped to this application. The quotes match in substance
+S1 limit             the oracle's unshown equivalence does not establish that the oracle was wrong (GPT)
+follow-up located    Brilliant, Knight & Leveson, Analysis of Faults in an N-Version Software Experiment, IEEE TSE 16(2),
+                     1990, 238-247 (Grok, CARRIED): both logically equivalent errors in hard parts of the problem and
+                     apparently different faults that still failed together on special inputs; a formal model; minor
+                     differences in environment would not much reduce correlated faults. Not read by Claude
+"spec ambiguity"     "not reported as a cause" upheld for the sources held (Grok, GPT)
+```
+
 Run: `bash audits/knight-leveson-nversion-2026-12-07/build.sh` from the repository root.
 
 Sources: [KTH summary](https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf) ·
