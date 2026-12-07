@@ -23,7 +23,7 @@ $A source --file $F --id S4 --location "$P4" --depth CARRIED --detail "Sec. 3.1,
 
 $A claim --file $F --id C1 --label OBSERVED --support UNTESTED --grade UNDECLARED --source "$P1" --central \
   --text "27 versions of a program were prepared independently from the same specification" \
-  --evidence "Abstract; 27 senior and graduate students (9 UVA, 18 UCI), 0 to 10+ years experience; one million random tests; failure = any discrepancy from an oracle in 241 values" \
+  --evidence "Abstract; 27 senior and graduate students (9 UVA, 18 UCI), 0 to 10+ years experience; one million random tests; failure = a discrepancy from an oracle in the 241 Boolean outputs, or a fatal exception (TR-86-20 p.4, GPT WO-X16 E2 and WO-X17, CARRIED)" \
   --measurand "coincident failures across versions on the same input, against an independence model"
 $A claim --file $F --id C2 --label DERIVED --support UNTESTED --grade UNDECLARED --source "$P1" \
   --text "versions will not fail independently (null of independence rejected)" \
@@ -44,7 +44,7 @@ $A design --file $F --check reference --state CHECKED --source "$P1" --error-typ
 $A design --file $F --check population --state CHECKED --source "$P3" \
   --finding "All authors were students from two universities; the authors concede it and answer 'it is not intuitively obvious that fewer coincident failures would be the result'. Training similarity was not measured, so 'same training' is neither shown nor excluded as a cause."
 $A design --file $F --check specification --state CHECKED --source "$P3" \
-  --finding "One shared specification, which the authors call 'a pure requirements specification' with no algorithms. Spec ambiguity as a cause is not reported in the sources read (it is a common reading; Claude repeated it by voice on 2026-12-07 without a source)."
+  --finding "One shared specification, which the authors call 'a pure requirements specification' with no algorithms. Spec ambiguity as a cause is not reported in the sources Claude read. GPT (WO-X16, WO-X17; CARRIED, not read by Claude): Brilliant, Knight & Leveson, UVA TR-86-20 (1986), printed pp.11-13, name incomplete prescription of the operands to REALCOMPARE (left open on purpose to allow diverse methods) and programmer misunderstanding as two contributors to floating-point difficulties; a specification choice that can make comparisons differ, not shown to cause all coincident failures. The 2026 agent replication (arXiv 2606.20158, CARRIED) also finds failures where the spec is ambiguous."
 $A design --file $F --check method_diversity --state CHECKED --source "$P1" \
   --finding "Students were free to use any technique; method was neither controlled nor varied on purpose. Littlewood & Miller 1989 (via S4 Sec. 5.1) model forced diversity of development methods as the lever."
 
@@ -53,5 +53,5 @@ $A tool --file $F --id T1 --card 03 --state RUN --source "$P4" \
 
 $A decide --file $F --id D1 --state UNRESOLVED \
   --text "For the families' decorrelation test: are shared misses from hard items (Eckhardt-Lee), from a shared key or spec (the oracle risk), or from shared training? The design must vary each separately to tell them apart."
-$A check --file $F   # exits 1 only on violations; INCOMPLETE prints and passes. Fail-soft "|| true" removed (Kimi, WO-X16 E5)
+$A check --file $F --strict   # exit 1 on violations, 3 on FLAGGED (an over-graded claim stops the build: Indus, WO-X17 A5-f1); INCOMPLETE passes. "|| true" removed (Kimi, WO-X16 E5)
 $A report --file $F > $D/report.md
