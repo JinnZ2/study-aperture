@@ -1,9 +1,10 @@
-"""README claim register: concrete README sentences, bound to assess.py behaviour.
+"""README claim register: concrete README sentences, bound to the behaviour they state.
 
 Status: a register of README sentences that state a concrete, runnable result,
-each paired with a check of what assess.py does, plus a re-run of the README
+each paired with a check of what the code does (assess.py; since 2026-12-14 also the
+vendored selftests and the playground branching backend), plus a re-run of the README
 Quick start block as written. It fails if a quoted sentence leaves the README
-(the prose changed: update the register) or if assess.py no longer does what
+(the prose changed: update the register) or if the code no longer does what
 the sentence says. Not established: that every concrete README sentence is
 registered, or anything about any assessed publication. Run
 
@@ -135,6 +136,65 @@ def check_exits_1_on_violation():
         return sb.run("check", "--file", "s.json")[0]
 
 
+# Registered 2026-12-14: the 3 lines the hunt left UNCHECKED since 2026-11-16.
+def commentary_routes_around_quantitative_cards():
+    """examples/nonempirical-note: a COMMENTARY record whose quantitative cards (02-05)
+    hold NOT_APPLICABLE, which the router does not send it to; `check` accepts it."""
+    sys.path.insert(0, str(ROOT))
+    import assess
+    path = ROOT / "examples" / "nonempirical-note" / "assessment.json"
+    rec = json.loads(path.read_text())
+    states = {t["card"]: t["state"] for t in rec["tools"]}
+    rc = subprocess.run([sys.executable, "assess.py", "check", "--file", str(path)], cwd=ROOT,
+                        capture_output=True, text=True).returncode
+    quantitative = ("02", "03", "04", "05")
+    return (rec["pub_type"], [states.get(c) for c in quantitative],
+            sorted(set(quantitative) & assess.ROUTER["COMMENTARY"]), rc)
+
+
+def selftests_pass():
+    """assess.py and the four vendored tools, each run with `selftest`, as run_checks.sh runs them."""
+    out = [subprocess.run([sys.executable, "assess.py", "selftest"], cwd=ROOT,
+                          capture_output=True, text=True).returncode]
+    for name in ("provenance_graph", "false_agree", "conditional_claims", "safe_provenance"):
+        out.append(subprocess.run([sys.executable, f"{name}.py", "selftest"],
+                                  cwd=ROOT / "vendored", capture_output=True,
+                                  text=True).returncode)
+    return out
+
+
+def quick_start_average_exit():
+    """The Quick start run as written, in order; the exit code of its `average` line."""
+    with Sandbox() as sb:
+        codes = {argv[2]: sb.run(*argv[2:])[0] for argv in quick_start_lines()}
+    return codes.get("average")
+
+
+BRANCHING_PROBE = """
+import json
+from playground.equations.adapter import _calculate
+from playground.equations.branching import MAX_POPULATION
+from playground.equations.branching_example import binary_law, fixture_model
+m = fixture_model(binary_law())
+v = _calculate(m, {"initial": 1, "generations": 7})   # support exactly 0..MAX_POPULATION
+out = {"at_bound_tail_kept": v["population_probability_%d" % MAX_POPULATION] > 0,
+       "mass": v["probability_mass"], "rejected": []}
+for initial, generations in ((1, 8), (2, 7), (4, 6)):  # support past MAX_POPULATION
+    try:
+        _calculate(m, {"initial": initial, "generations": generations})
+        out["rejected"].append("computed")
+    except ValueError as e:
+        out["rejected"].append("no tail truncation allowed" in str(e))
+print(json.dumps(out))
+"""
+
+
+def oversized_branching_rejected():
+    r = subprocess.run([sys.executable, "-c", BRANCHING_PROBE], cwd=ROOT / "experimental",
+                       capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else ("probe failed", r.stderr[-300:])
+
+
 # (id, quote from README.md, observed(), expected). Quotes match after
 # whitespace is collapsed.
 CLAIMS = [
@@ -167,6 +227,24 @@ CLAIMS = [
      "every source carries its read depth (Card 07)",
      lambda: (graded_without_sources(), source_without_depth()),
      (1, 1)),
+    # Registered 2026-12-14.
+    ("nonempirical-routing",
+     "routing check: commentary returns `NOT_APPLICABLE` for quantitative cards",
+     commentary_routes_around_quantitative_cards,
+     ("COMMENTARY", ["NOT_APPLICABLE"] * 4, [], 0)),
+    ("selftests-pass",
+     "`assess.py` and all four vendored tools pass their selftests.",
+     selftests_pass,
+     [0, 0, 0, 0, 0]),
+    ("quick-start-average-rejected",
+     "the quick-start `average` line, added later with the frozen-average check "
+     "(`a0bd2b7`, 2026-10-28), is rejected as written",
+     quick_start_average_exit,
+     1),
+    ("branching-oversized-rejected",
+     "finite population distributions. Oversized support is rejected rather than truncated",
+     oversized_branching_rejected,
+     {"at_bound_tail_kept": True, "mass": 1.0, "rejected": [True, True, True]}),
 ]
 
 # Quick start, as written: the exit code each line must give, in order.
@@ -186,7 +264,7 @@ class TestReadmeClaims(unittest.TestCase):
         for cid, quote, observed, expected in CLAIMS:
             with self.subTest(claim=cid):
                 self.assertEqual(observed(), expected,
-                                 f"{cid}: README says {quote!r}; assess.py does otherwise")
+                                 f"{cid}: README says {quote!r}; the code does otherwise")
 
     def test_quick_start_runs_as_written(self):
         lines = quick_start_lines()
