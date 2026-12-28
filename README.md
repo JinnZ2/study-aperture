@@ -175,6 +175,15 @@ runner qualifies every calculation without ranking branching above percolation.
 
 [In situ learning](experimental/in_situ_learning/README.md) — gap analysis of an in situ machine-learning DNP study (Jensen et al., arXiv:2603.19448), a stdlib toy of the learning loop (in situ vs in silico, transfer between instruments, best-observed overstatement, single-run comparisons, mean vs worst case), and a proposed learning program for AI. The toy is constructed; the program has not been run.
 
+## Protocols
+
+Docs only; nothing here is enforced by `assess.py`.
+
+| Path | Contents |
+|---|---|
+| `protocols/explain_then_do.md` | Explain-then-do (PROPOSED): a model explains its plan, does the task, and the two are diffed; the gap is the question list. No runs yet; all measure slots VOID |
+| `protocols/design_note_2026-11-16.md` | design note filed with it (PROPOSED): a DEGRADED state, self-reference as a slot fill, slot shapes per class, Lojban gaps (from memory, VERIFY), and a discarded causal story kept as a record |
+
 ## Audits
 
 [audits/simulators-run-count](audits/simulators-run-count/README.md) — which stated results in JinnZ2/Simulators rest on a single random draw, and whether they survive re-drawing at 20 other seeds (ADDENDUM C2). Measures within-run n only; says nothing about whether a claim is true.
@@ -184,6 +193,8 @@ runner qualifies every calculation without ranking branching above percolation.
 [Card 02 framing provenance](audits/card02-framing-2026-11-11/README.md) preserves a read-only assessment, the user's self-described relational standpoint and blind spot, the assistant's response, and candidate assessor blind spots. Cultural descriptions remain self-report and model/framing explanations remain hypotheses; no multi-model probe, new core card or physical-validity certification is claimed.
 
 [Suleyman / model-welfare evidence audit (external, 2026-11-29)](https://github.com/JinnZ2/curly-octo-happiness/blob/70e2d1c73af6103b248f36e7d011b5113cd2f063/experiments/evidence-audits/2026-11-29-suleyman-model-welfare.md) traces the studies cited in Microsoft AI's draft Code of Conduct and the "model welfare" essay (Palisade shutdown resistance, DeepMind's instruction-ambiguity replication, METR's incident report, alignment faking, biological-naturalism sources) back to their primary sources: dropped words, numerators that change between studies, and claim status at the source. It is kept in JinnZ2/curly-octo-happiness beside the [SRC experiment designs](https://github.com/JinnZ2/curly-octo-happiness/blob/70e2d1c73af6103b248f36e7d011b5113cd2f063/experiments/shutdown-resistance-self-preservation-and-ai-consciousness-claims.md) built from its gaps (all PROPOSED). No validity verdict on any study or position.
+
+[Frozen frog records](audits/frozen-frog-records-2026-12-28/README.md) (PROPOSED, Claude only): is there a written record of a fox, bobcat, dog or weasel digging up a frozen or thawing frog and leaving it? A record search rather than an assessment, so no `assessment.json`. One refusal found, by a fisher; none by a fox, bobcat or dog. A missing record is not evidence against field sightings. Parked here with 18 marked gaps until another AI family has reviewed it, then it moves to Living-Intelligence-Database.
 
 ## Work to be done
 
