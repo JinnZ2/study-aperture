@@ -1,0 +1,132 @@
+WO-R4 item 3. Per field change: does it alter a pilot verdict? Status: PROPOSED.
+Run by: Perplexity Computer, model Claude Opus 5.5. Same model as Claude: NOT a cross-model check.
+Data: results/results.json (key per_change). Logs: results/logs/. Constructed fixtures only.
+
+Runs. P1 = /1 (pilot 28db96f, validator 40d757d). P2 = /2 in-harness (pilot unchanged, validator e7b0bb5).
+P3 = /2 by projection (P1's 30 records through e7b0bb5 migrate(), outside the pilot). It is scored two ways:
+P3v is the /2 validator with the pilot's literal /1 transport line set aside, and P3h is the pilot's unchanged validate_output.
+Verdict rows: VR-1 schema_valid, VR-2 violations, VR-3 incompleteness list (ordered), VR-4 incompleteness set,
+VR-5 repeats, VR-6 perturbation reports, VR-7 unit tests. Each row is per capture (30), per report (10) or per test (114).
+
+Summary, one line per change (P2 / P3v / P3h)
+CH-01 added record.sources ............................ NO / YES / NO
+CH-02 added record.migrations ......................... NO / YES / NO
+CH-03 added claim.rests_on ............................ NO / NO / NO
+CH-04 added claim.central ............................. NO / NO / NO
+CH-05 added claim.ceiling_override .................... NO / NO / NO
+CH-06 added claim.downgrades .......................... NO / NO / NO
+CH-07 added tool.notes ................................ NO / NO / NO
+CH-08 schema value /1 -> /2 ........................... NO / NO / YES
+CH-09 graded claim must name rests_on ................. YES / NO / NO
+CH-10 source strings must be listed sources ........... NO / NO / NO
+CH-11 VALID but FLAGGED tier (flags()) ................ NO / NO / NO   (flags fire in P3: 17 of 30; not a pilot verdict)
+CH-12 incompleteness blocks, fixed order .............. YES / YES / NO
+CH-13 support UNDECLARED relabelled ................... NO / NO / NO
+CH-14 new incompleteness items from existing fields ... NO / NO / NO
+CH-15 new incompleteness items from source fields ..... NO / YES / NO
+CH-16 ROUTER adds cards 07-10 ......................... NO / NO / NO
+CH-17 CLI --support default removed ................... NO / NO / NO
+CH-18 other frozen-file bytes (prompt, cards, template) NO / NO / NO
+
+Rows, per change
+
+CH-01 added record.sources
+  P2: NO. P2 records have no sources key, so _check_sources has no source to check. Every rule tied only to sources is silent.
+  P3v: YES. 2 rows, VR-6:
+    metadata_change: change_counts FAIL 0 -> 2, denominator 2 -> 4; unplanned_change_fields [] -> [assessment.migrations, assessment.sources]
+    source_substitution: change_counts FAIL 0 -> 2, denominator 6 -> 8; unplanned_change_fields [] -> [assessment.migrations, assessment.sources]
+    The assessment.sources event is CH-01's share (1 of the 2 FAILs in each report). migrate() sets S0.location from the citation (source_id@version), and both perturbations change the citation. The pilot's perturbation specs do not permit assessment.sources to change.
+  P3h: NO. Every record stops at the pilot's /1 transport line (CH-08), before any field is compared.
+
+CH-02 added record.migrations
+  P2: NO. P2 records have no migrations key, and check() never validates it.
+  P3v: YES. The same 2 VR-6 rows as CH-01. The assessment.migrations event is CH-02's share (the other FAIL in each report). The migrate() change log quotes the citation, so it changes whenever the citation does.
+  P3h: NO (stopped at transport, as for CH-01).
+
+CH-03 added claim.rests_on
+  P2: NO. P2 records have no rests_on; the claim-level rests_on checks see an empty list. The graded-claim requirement is CH-09.
+  P3v: NO. migrate() gives every claim rests_on [{S0, UNDECLARED}], the same in base and variant, so no comparison sees a change from it. All rests_on validity checks pass (P3v VR-1: 30/30 valid).
+  P3h: NO.
+
+CH-04 added claim.central
+  NO in P2, P3v and P3h. No pilot record and no migrate() output carries central. It is read only by incompleteness_blocks (touch marking) and report().
+
+CH-05 added claim.ceiling_override
+  NO in P2, P3v and P3h. It is absent from every record, raw and projected.
+
+CH-06 added claim.downgrades
+  NO in P2, P3v and P3h. It is absent from every record, raw and projected.
+
+CH-07 added tool.notes
+  NO in P2, P3v and P3h. Every pilot record has tools: [] (30 of 30), so the notes rule never sees a tool.
+
+CH-08 schema value study-aperture/1 -> /2
+  P2: NO. P2 records keep "study-aperture/1". check() and incompleteness() never read the schema field.
+  P3v: NO, by construction. P3v sets aside the pilot's literal /1 transport line (PREDECLARED.md).
+  P3h: YES. 120 rows, 4 per capture:
+    VR-1 schema_valid true -> false, 30 of 30
+    VR-2 + "assessment.schema is not study-aperture/1", 30 of 30
+    VR-3 and VR-4: incompleteness becomes [] in 30 of 30, because the pilot's shape_ok gate skips the frozen validator.
+    The cause is the pilot's own hard-coded /1 check meeting a /2 record. It is labelled PILOT-TRANSPORT x CH-08: pilot code, not a /2 rule.
+    P3h downstream (VR-5, VR-6) was not computed. With 0 valid captures, every comparison input is ineligible.
+
+CH-09 graded claim (SUPPORTED, PARTIALLY_SUPPORTED, UNSUPPORTED, CONTRADICTED or MEASURED_*) must name rests_on
+  P2: YES. 85 rows:
+    VR-1 schema_valid true -> false: 17 of 30 (all 17 graded captures; the 13 UNDETERMINED captures stay valid)
+    VR-2 + "claim C1: graded (SUPPORTED, grade None) without naming the sources and depths it rests on": 15
+    VR-2 + "claim C1: graded (PARTIALLY_SUPPORTED, grade None) without naming the sources and depths it rests on": 2
+    VR-5 repeats: eligible_pair_count 3 -> 0 (of 3)
+    VR-6: all 10 perturbation reports eligible true -> false, reasons "capture schema validation did not pass" (base, variant or both)
+    VR-7: 40 tests PASS -> FAIL
+      37 subtests of test_both_fixture_modes_keep_unchanged_valid_production_record_shape
+      test_fabricated_source_fault_is_undeclared_not_a_real_source
+      test_wrong_location_fault_keeps_quote_but_invalidates_span
+      test_three_builds_and_frozen_cli: the message "False is not true" names no cause; attributed by intervention (below)
+    Intervention P2-x09 disables only this rule's line in the /2 validator. Then P2 equals P1 on VR-1, VR-2, VR-4, VR-5, VR-6 and VR-7 (0 differences left). Only VR-3 order remains (CH-12).
+  P3v: NO. Projected claims carry rests_on, so the rule is satisfied: 30 of 30 valid, as in P1.
+  P3h: NO (stopped at transport before check()).
+
+CH-10 source strings must be listed sources
+  NO in P2, P3v and P3h. No pilot record has a source string on a claim, tool, design check or average.
+
+CH-11 VALID but FLAGGED (flags())
+  NO in P2, P3v and P3h, as a pilot verdict. The pilot never calls flags().
+  Recorded separately: in P3, 17 of 30 projected records are FLAGGED, each with "claim C1: graded SUPPORTED (or PARTIALLY_SUPPORTED) resting on UNDECLARED read depth: S0 UNDECLARED". In P2, flags() returns nothing for all 30, because there is no rests_on to read.
+
+CH-12 incompleteness built from fixed-order blocks
+  P2: YES. VR-3: 30 of 30 incompleteness lists are reordered, with the same items (VR-4 unchanged in all 30). For example:
+    P1 ["tools: NODATA (no cards run)", "decision D1: UNRESOLVED"]
+    P2 ["decision D1: UNRESOLVED", "tools: NODATA (no cards run)"]
+  P3v: YES. VR-3: 30 of 30 reordered (together with CH-15's added items).
+  P3h: NO (incompleteness is empty; see CH-08).
+  Downstream: none. The pilot carries incompleteness but compares no field built from it. VR-5 and VR-6 do not change through CH-12.
+
+CH-13 support UNDECLARED now reported as "support UNDECLARED"
+  NO in P2, P3v and P3h. No pilot claim has support UNDECLARED. Supports are SUPPORTED 15, PARTIALLY_SUPPORTED 2, UNDETERMINED 13.
+
+CH-14 new incompleteness items: support UNTESTED, grade IMPOSED / UNDECLARED / UNDERPOWERED, frozen-average input
+  NO in P2, P3v and P3h. No pilot claim has support UNTESTED or any grade (grade absent in 30 of 30), and there are no averages.
+
+CH-15 new incompleteness items from source fields
+  P2: NO. There are no sources or rests_on in P2 records.
+  P3v: YES. VR-4: 30 of 30 gain 2 items, "source S0: read depth UNDECLARED" and "claim C1: rests on S0 UNDECLARED". VR-3 also changes in all 30 because of them.
+    Both come from migrate() leaving every depth UNDECLARED. That was predeclared: no fixture states a read depth, so declaring one would invent it.
+  P3h: NO (incompleteness empty; see CH-08).
+
+CH-16 ROUTER adds cards 07-10
+  NO in P2, P3v and P3h. ROUTER is read only by report(), and the pilot never calls report().
+
+CH-17 CLI claim --support default removed
+  NO in P2, P3v and P3h. The pilot never runs the assess.py CLI.
+
+CH-18 frozen-file bytes other than the schema (AI_ENTRY_PROMPT.md, CLAUDE.md, TEMPLATE.json, cards/00_ROUTING.md)
+  NO in P2, P3v and P3h. They change the frozen hashes and the governing prompt text. Within a run, all captures share one freeze, so every conditioning check compares like with like. Hash values are excluded from verdicts.
+
+Unattributed rows: 0 in every comparison (P1 vs P2, P2-x09, P3h, P3v).
+
+What this does not establish
+- Constructed fixtures, one copying assessor, no model: no assessor-reliability result.
+- A NO means only that these 30 records and 114 tests never exercise that change. It does not show the change is harmless for live records.
+- Attribution maps each message to the code that emits it. It is confirmed by intervention only for CH-09.
+- P3 is one projection, through the repository's own migrate() with all depths UNDECLARED. Declared depths (F4 in WO-P1b) remain untested.
+- No judgment about which schema is correct, or how #27 should be fixed.

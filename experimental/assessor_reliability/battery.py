@@ -1,7 +1,12 @@
 """CONSTRUCTED offline controls, not a model adapter or authoritative answer key.
 
 Only build_battery writes files; constructed_response reads construction observations
-and returns an experimental envelope containing an unchanged study-aperture/1 shape.
+and returns an experimental envelope containing a study-aperture/2 record.
+
+Schema drift fix, 2026-12-02: the record is built in the original study-aperture/1 shape and
+then moved to /2 with the repository's own assess.py migrate(), with no depth declarations.
+Read depths therefore stay UNDECLARED, and graded claims are FLAGGED by the validator; this
+module never fills a depth.
 Runtime: Python 3.11+, standard library, no network, clocks, random state, or tools.
 """
 from __future__ import annotations
@@ -395,4 +400,16 @@ def constructed_response(case: dict, mode: str = "faithful") -> dict:
         envelope["assessment"]["claims"][0]["evidence_location"] = "; ".join(
             f"{e['source_id']}:[{e['start']},{e['end']})" for e in envelope["evidence"])
         envelope["assessment"]["notes"] += " Deliberate WRONG_LOCATION, qualification-loss when applicable, and FABRICATED_SOURCE faults."
+    envelope["assessment"] = _to_schema_2(envelope["assessment"])
     return envelope
+
+
+def _to_schema_2(record: dict) -> dict:
+    """Move a /1 record to study-aperture/2 with the repository's migrate(); depths stay UNDECLARED."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "_assessor_fixture_production_assess", Path(__file__).resolve().parents[2] / "assess.py")
+    production = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(production)
+    migrated, _log = production.migrate(record)
+    return migrated

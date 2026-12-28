@@ -221,14 +221,23 @@ class BatteryTests(unittest.TestCase):
     def test_both_fixture_modes_keep_unchanged_valid_production_record_shape(self):
         expected_envelope = {"assessment", "evidence", "findings", "provenance"}
         expected_record = {"schema", "title", "pub_type", "citation", "materials", "decision_context",
-                           "claims", "tools", "decisions", "notes"}
+                           "claims", "tools", "decisions", "notes", "sources", "migrations"}
         for case in self.cases:
             for mode in ("faithful", "faulty"):
                 with self.subTest(case=case["case_id"], variant=case["variant_id"], mode=mode):
                     result = battery.constructed_response(case, mode)
                     self.assertEqual(set(result), expected_envelope)
                     self.assertEqual(set(result["assessment"]), expected_record)
-                    self.assertEqual(result["assessment"]["schema"], "study-aperture/1")
+                    self.assertEqual(result["assessment"]["schema"], "study-aperture/2")
+                    # Read depths are never filled: every source and every rest stays UNDECLARED.
+                    self.assertEqual({s["depth"] for s in result["assessment"]["sources"]}, {"UNDECLARED"})
+                    for claim in result["assessment"]["claims"]:
+                        self.assertEqual({r["depth"] for r in claim["rests_on"]}, {"UNDECLARED"})
+                    flags = production.flags(result["assessment"])
+                    for claim in result["assessment"]["claims"]:
+                        flagged = [f for f in flags if f.startswith("claim " + claim["id"] + ": graded")
+                                   and "UNDECLARED read depth" in f]
+                        self.assertEqual(bool(flagged), production.is_graded(claim))
                     self.assertEqual(production.check(result["assessment"]), [])
                     self.assertTrue(production.incompleteness(result["assessment"]))
                     self.assertEqual(result["assessment"]["tools"], [])
