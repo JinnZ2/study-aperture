@@ -1,0 +1,72 @@
+header                   --citation     the header line carries no URL; the publication's URL is taken from S1's location (same publication), not invented here
+S2                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'Acquisition blocked by browser challenge. No substantive claim rests on this route'
+S3                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'NOT ACQUIRED. Supplement-dependent claims remain unverified'
+S4                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'Raw observations and executable analysis not independently reproduced'
+S5                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'Registration identified but not independently inspected'
+S6                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'Not independent evidence. No support promotion from this source'
+S7                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'Method source, not empirical evidence'
+S8                       --depth        FULL_TEXT without a section list; assess.py requires --detail naming the sections read, and GPT names none, so recorded as UNDECLARED: 'for retrieved complete card text; UNDECLARED for portions lost through retrieval-output truncation. Method source only'
+S8                       --detail       the qualifier after the depth/sections has no field and is kept out of --detail: 'for retrieved complete card text; UNDECLARED for portions lost through retrieval-output truncation. Method source only'
+S10                      --depth        FULL_TEXT without a section list; assess.py requires --detail naming the sections read, and GPT names none, so recorded as UNDECLARED: 'FULL_TEXT.'
+S11                      --depth        depth phrase 'partial retrieval; UNDECLARED for complete-file coverage. C1 interpretation and visible misread entries inspected.' is not in READ_DEPTHS; recorded as UNDECLARED
+MISSING DATA             --state        state phrase 'CHECKED, PARTIAL' has no vocabulary value; recorded as CHECKED, the partiality kept verbatim in --finding
+PREREGISTRATION          --state        state phrase 'CHECKED, PARTIAL' has no vocabulary value; recorded as CHECKED, the partiality kept verbatim in --finding
+C1                       --support      qualifier has no field: 'UNTESTED under Card 09’s strict method-control requirement'
+C1                       Conditional form no assess.py claim field holds this: 'If assigned Base under these experimental conditions, the estimated average practice score exceeds control'
+C1                       Reported coefficient no assess.py claim field holds this: '+0.137'
+C1                       Reported standard error no assess.py claim field holds this: '0.031'
+C1                       Control mean   no assess.py claim field holds this: '0.284'
+C1                       Numerical provenance no assess.py claim field holds this: 'COPIED from Table 1'
+C2                       --support      qualifier has no field: 'UNTESTED under Card 09'
+C2                       Conditional form no assess.py claim field holds this: 'If assigned Tutor under these conditions, estimated average practice performance exceeds control'
+C2                       Reported coefficient no assess.py claim field holds this: '+0.361'
+C2                       Reported standard error no assess.py claim field holds this: '0.032'
+C2                       Control mean   no assess.py claim field holds this: '0.284'
+C2                       Numerical provenance no assess.py claim field holds this: 'COPIED from Table 1'
+C3                       --support      qualifier has no field: 'UNTESTED under Card 09'
+C3                       Conditional form no assess.py claim field holds this: 'If assigned Base during practice, under this study’s conditions, estimated subsequent unassisted performance is lower than control'
+C3                       Reported coefficient no assess.py claim field holds this: '−0.054'
+C3                       Reported standard error no assess.py claim field holds this: '0.022'
+C3                       Control mean   no assess.py claim field holds this: '0.321'
+C3                       Numerical provenance no assess.py claim field holds this: 'COPIED from Table 1'
+C4                       --support      qualifier has no field: 'UNTESTED under Card 09'
+C4                       Reported coefficient no assess.py claim field holds this: '−0.004'
+C4                       Reported standard error no assess.py claim field holds this: '0.013'
+C4                       Numerical provenance no assess.py claim field holds this: 'COPIED from Table 1'
+C5                       --grade        qualifier has no field: 'UNMEASURED for the unrestricted learning construct'
+C5                       --grade        layer declaration states two grades that 'must not be collapsed'; the record holds one (taken from the CLAIMS line): 'MEASURED_PRESENT for examination scores; UNMEASURED for durable learning as a broader construct'
+C6                       --grade        qualifier has no field: 'UNMEASURED for causal mediation'
+C7-C13                   claim          seven inventory entries (C7, C8, C9, C10, C11, C12, C13) carry a description but no verbatim text, and GPT states they are 'retained without invented verbatim text'; the claim command requires --text, so they are not recorded rather than fabricated
+A1                       --fitted-to    GPT gives one combined 'fitted to / split of / estimated from' field; the CLI has three flags, so all of it goes into --fitted-to
+A2                       --fitted-to    GPT gives one combined 'fitted to / split of / estimated from' field; the CLI has three flags, so all of it goes into --fitted-to
+A3                       --value        value is not a single number; recorded as NODATA with GPT's phrase kept here only: 'individual-specific values, NODATA for the complete distribution'
+A3                       --fitted-to    GPT gives one combined 'fitted to / split of / estimated from' field; the CLI has three flags, so all of it goes into --fitted-to
+A4                       --value        value is not a single number; recorded as NODATA with GPT's phrase kept here only: 'problem-specific values, NODATA for full vector'
+A4                       --claim        links C11, which is not in the record (see the C7-C13 gap); the link is dropped rather than pointed at a claim that does not exist
+A4                       --claim        links C12, which is not in the record (see the C7-C13 gap); the link is dropped rather than pointed at a claim that does not exist
+A4                       --fitted-to    GPT gives one combined 'fitted to / split of / estimated from' field; the CLI has three flags, so all of it goes into --fitted-to
+A5                       --value        value is not a single number; recorded as NODATA with GPT's phrase kept here only: 'problem-specific values, NODATA for full vector'
+A5                       --claim        links C11, which is not in the record (see the C7-C13 gap); the link is dropped rather than pointed at a claim that does not exist
+A5                       --claim        links C12, which is not in the record (see the C7-C13 gap); the link is dropped rather than pointed at a claim that does not exist
+A5                       --fitted-to    GPT gives one combined 'fitted to / split of / estimated from' field; the CLI has three flags, so all of it goes into --fitted-to
+Numerical checks         claim/average  'A1 and C1: 0.137 / 0.284 = approximately 48.24%' and the two other arithmetic checks are DERIVED and are not regression replications; no assess.py command records a derivation
+T01                      --state        state phrase 'RUN, PARTIAL.' has no vocabulary value; recorded as RUN with the phrase kept verbatim in --output
+T01                      --output       the E1_DROPPED_VARIABLE sentence is appended verbatim to the card text so the error type is accepted; GPT's card block does not itself contain it
+T02                      --state        state phrase 'RUN, PARTIAL.' has no vocabulary value; recorded as RUN with the phrase kept verbatim in --output
+T02                      --output       the E1_DROPPED_VARIABLE sentence is appended verbatim to the card text so the error type is accepted; GPT's card block does not itself contain it
+T02                      --output       the E3_DEFAULTED_SLOT sentence is appended verbatim to the card text so the error type is accepted; GPT's card block does not itself contain it
+T03                      --state        state phrase 'RUN, PARTIAL.' has no vocabulary value; recorded as RUN with the phrase kept verbatim in --output
+T04                      --state        state phrase 'RUN, PARTIAL.' has no vocabulary value; recorded as RUN with the phrase kept verbatim in --output
+T04                      --output       the E1_DROPPED_VARIABLE sentence is appended verbatim to the card text so the error type is accepted; GPT's card block does not itself contain it
+T05                      --state        state phrase 'RUN, PARTIAL.' has no vocabulary value; recorded as RUN with the phrase kept verbatim in --output
+T05                      --output       the E4_UNCHECKED_OBSERVER sentence is appended verbatim to the card text so the error type is accepted; GPT's card block does not itself contain it
+T06                      --state        state phrase 'RUN, PARTIAL.' has no vocabulary value; recorded as RUN with the phrase kept verbatim in --output
+T08                      --state        GPT records BLOCKED; the WO-I3 instruction sets DECLINED with reason 'card text truncated; WO-GB3 pending'. Recorded as instructed — this moves the line out of the report's incompleteness block. Flagged, not silent.
+T08                      error-type     GPT's MISSES line for T08 is UNCLASSIFIED, which is not in ERROR_TYPES; and error types are accepted only on RUN/CHECKED, so a DECLINED T08 cannot carry it
+measurement_validity     --finding      the E4_UNCHECKED_OBSERVER miss sentence is appended verbatim so the error type is accepted; GPT states it in the MISSES block, not in the design check
+D3                       --by           the table routes a deferred decision through `defer`, which needs --by; GPT names no actor, so the state is set with `decide --state DEFERRED` instead of inventing one
+D8                       --by           the table routes a deferred decision through `defer`, which needs --by; GPT names no actor, so the state is set with `decide --state DEFERRED` instead of inventing one
+D9                       --by           the table routes a deferred decision through `defer`, which needs --by; GPT names no actor, so the state is set with `decide --state DEFERRED` instead of inventing one
+DECLINED                 tool           twelve record-level declines (scientific validity verdict, universal educational quality score, supplement-dependent scoring, ...) name no card; the tool command needs --card, so they have no record field
+INCOMPLETENESS           report         GPT's INCOMPLETENESS block is manually declared; the table says report generates it, so it is not transcribed — report prints its own
+INDEPENDENCE I01-I08     tool           carried inside the T03 card output verbatim (no separate field); I05-I07 are UNDERDETERMINED and I08 SHARED_UPSTREAM, which have no vocabulary

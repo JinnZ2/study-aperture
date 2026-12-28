@@ -1,0 +1,187 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Wei, Ruan, Jiang, Lan, Mueller (Georgia Tech, Handshake AI, U. Washington, UTHealth Houston), Second Opinions or Echoes? Measuring Shared Errors Across LLM Peer Review Stages (arXiv 2612.05742v1, 3 Dec 2026)",
+  "pub_type": "EMPIRICAL",
+  "citation": "arXiv:2612.05742v1, https://arxiv.org/html/2612.05742v1",
+  "materials": "CARRIED: WebFetch extraction 2026-12-06 (a summarizing model's reading; quotes not byte-verified). Two extraction passes over the HTML (chars 0-100000, 100000-200000); chars 200000-253249 not read. Appendices I and K (judge agreement, prompts) not reached. No bytes held; no sha256.",
+  "decision_context": "Owner, voice 2026-12-06 14:02: dig into the metrology before measuring JinnZ2's own cross-family error dependence. Not a verdict on the paper.",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://arxiv.org/html/2612.05742v1",
+      "depth": "CARRIED",
+      "detail": "WebFetch extraction (summarizing model) of the arXiv HTML, two passes, 2026-12-06; last 53,249 characters not read",
+      "basis": "the fetch tool returns a model's answer about the page, not the page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "pairwise error correlation between LLMs is two to four times higher than between human reviewers (Table 11)",
+      "evidence_location": "App. D, Table 11: ICLR 2021 0.62 vs 0.22; ICLR 2022 0.48 vs 0.23; NeurIPS 2022 0.59 vs 0.15; NeurIPS 2023 0.53 vs 0.15; ICLR 2025 0.48 vs 0.21; ICML 2025 0.36 vs 0.16",
+      "support": "UNTESTED",
+      "measurand": "mean pairwise Pearson correlation of calibrated residuals; LLM residuals against the mean human rating, human residuals against a leave-two-out human mean",
+      "grade": "UNDECLARED",
+      "falsifiers": "computing both arms against the same reference; separating sampling noise (temperature 1.0) and memorized items",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C2",
+      "text": "eight LLMs provide the effective scoring power of only 3.0 humans on earlier venues and 2.4 on recent venues",
+      "evidence_location": "Fig. 1; conversion procedure NOT_STATED in the extract; Table 10 gain ratio 59% / 85%",
+      "support": "UNTESTED",
+      "measurand": "gain in Pearson correlation with a held-out human rating, converted to a number of humans (procedure not seen)",
+      "grade": "UNDECLARED",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Sourcing models across distinct families or providers does not guarantee evaluative independence.",
+      "evidence_location": "conclusion; App. G.2: 'More families do not reduce the mistakes models share.' error covariance within 9% of the four-family panel; Table 16: strongest four models more correlated than weakest four",
+      "support": "UNTESTED",
+      "measurand": "error covariance of panels with more vs fewer model families",
+      "grade": "UNDECLARED",
+      "falsifiers": "a family comparison at equal capability (App. F says the panels differ in capability too)",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "all nine LLM area chairs reach the same wrong decision on 11.2% of papers with panel reviews, 5.8% with human reviews; 86% of the panel-review unanimous errors are false accepts",
+      "evidence_location": "sec. 2 definition; sec. 3.3 (paraphrase assembled from the extract, not one verbatim sentence)",
+      "support": "UNTESTED",
+      "measurand": "share of papers where nine LLM area chairs unanimously disagree with the official decision, on an accept/reject-balanced sample",
+      "grade": "UNDECLARED",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "CARRIED"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T1",
+      "card": "03",
+      "state": "RUN",
+      "output": "C3 'families' and model capability are not varied separately (App. F). Contamination (App. C) is a shared upstream: models that read the same public reviews share them. Route for 'family diversity -> independence': UNDERDETERMINED.",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "error_types": [
+        "E1_DROPPED_VARIABLE"
+      ]
+    },
+    {
+      "id": "T2",
+      "card": "07",
+      "state": "RUN",
+      "output": "Read depth CARRIED for every claim. One earlier summary relayed in conversation said adding families made errors more correlated; the targeted extract says 'More families do not reduce the mistakes models share' and gives no such increase. The earlier summary was wrong on that point.",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    },
+    {
+      "id": "T3",
+      "card": "05",
+      "state": "RUN",
+      "output": "Table 11 ratios recomputed (recompute.py): 2.82, 2.09, 3.93, 3.53, 2.29, 2.25; the range 2.09-3.93 matches 'two to four times'. Consistency of the stated numbers, not of the measurement.",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Does a panel's shared deviation from humans show shared error, or a shared reading the humans did not make?",
+      "state": "UNRESOLVED"
+    }
+  ],
+  "notes": "UNDECLARED",
+  "design_checks": [
+    {
+      "check": "measurement_validity",
+      "state": "CHECKED",
+      "finding": "'Peer review has no ground truth, so we evaluate the panel as a predictor of the recorded human process' (sec. 2). An 'error' is a deviation from human ratings (scores) or from the venue's decision. A shared deviation can be a shared mistake or a shared reading that the humans did not make; the measure cannot tell them apart. LLM error: residual of s_mp = a_m + b_m*h_p + e_mp against the mean human rating; human error: residual against a leave-two-out mean of the other humans (App. B, D). The reference differs between the two arms.",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "error_types": [
+        "E4_UNCHECKED_OBSERVER"
+      ]
+    },
+    {
+      "check": "confounding",
+      "state": "CHECKED",
+      "finding": "Training-data contamination: 'Reviews and decisions of the earlier venues are likely in the models' training data' (sec. 2); App. C: recognized ICLR 2022 papers scored 0.86 points above humans, and excluding them dropped decision AUROC 0.86 -> 0.79. Memorized reviews would make models agree with each other and with humans for a reason that is not judgment. Families vs capability: 'The two panels differ in model capability as well as in family diversity' (App. F).",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "error_types": [
+        "E1_DROPPED_VARIABLE"
+      ]
+    },
+    {
+      "check": "selection",
+      "state": "CHECKED",
+      "finding": "'Submissions balance accepted and rejected papers' (sec. 2). Real acceptance rates are lower than one half, so the unanimous-error rates (11.2% panel, 5.8% human) and the 86% false-accept share are rates at a balanced mix, not at a venue's actual mix. Sampling method within strata NOT_STATED.",
+      "source": "https://arxiv.org/html/2612.05742v1",
+      "error_types": [
+        "E3_DEFAULTED_SLOT"
+      ]
+    },
+    {
+      "check": "uncertainty",
+      "state": "CHECKED",
+      "finding": "Paper-level bootstrap 95% intervals (Figs. 4, 5); human pairs averaged over 100 random pairs. Single draws at temperature 1.0 (Table 5): within-model sampling noise is not separated from between-model error in the extract.",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    },
+    {
+      "check": "multiplicity",
+      "state": "CHECKED",
+      "finding": "Table 1 marks p < 0.05; no correction for many comparisons (venues x stages x remedies) found in the extract (NOT_STATED).",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    },
+    {
+      "check": "preregistration",
+      "state": "CHECKED",
+      "finding": "No preregistration found in the extract (NOT_STATED). Code and data promised: 'release our review traces, code, and human annotations'; project page yuxiangwei0808.github.io/llm-review-panels.",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    },
+    {
+      "check": "missing_data",
+      "state": "CHECKED",
+      "finding": "'pre-discussion ratings exist only in unofficial snapshots of two venues' (limitations); App. C: the snapshots 'are not official records and may contain errors or biases.'",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    }
+  ],
+  "averages": [
+    {
+      "id": "A1",
+      "text": "unanimous wrong-decision rate",
+      "population": "1,404 submissions, six venues, balanced accepted/rejected",
+      "window": "venues 2021-2025; one model run",
+      "stationarity": "UNASSESSED",
+      "claims": [
+        "C4"
+      ],
+      "value": "11.2",
+      "source": "https://arxiv.org/html/2612.05742v1"
+    }
+  ]
+}
