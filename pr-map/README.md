@@ -1,6 +1,6 @@
 # study-aperture: what holds up the open pull requests
 
-Read 2026-12-28 22:30 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-28 22:41 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -33,6 +33,6 @@ Knowledge and gap holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/
 
 | PR | What it is | Held by | Lacks | From | GitHub shows | Basis |
 |---|---|---|---|---|---|---|
-| [45](https://github.com/JinnZ2/study-aperture/pull/45) | schema factor isolation | · | FIX: apply the three wording corrections | Perplexity | checks green | DERIVED, evidence sort 2026-12-28 |
-| [46](https://github.com/JinnZ2/study-aperture/pull/46) | two outside runs | · | FIX: resync, place the note beside the newer one | Perplexity | conflict, checks green | DERIVED, evidence sort 2026-12-28 |
+| [45](https://github.com/JinnZ2/study-aperture/pull/45) | schema factor isolation | · | FIX: apply the three wording corrections (WO-MISSING1228 M12) | GLM | checks green | OBSERVED, OWED.md |
+| [46](https://github.com/JinnZ2/study-aperture/pull/46) | two outside runs | · | FIX: resync, place the note beside the newer one (WO-MISSING1228 M12) | GLM | conflict, checks green | OBSERVED, OWED.md |
 | [51](https://github.com/JinnZ2/study-aperture/pull/51) | old to-do list | · | PIECE: one small result copied over, then it closes | Claude | checks green | DERIVED, evidence sort 2026-12-28 |
