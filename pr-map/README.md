@@ -1,6 +1,6 @@
 # study-aperture: what holds up the open pull requests
 
-Read 2026-12-28 23:10 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-29 23:04 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -14,11 +14,10 @@ Then reread any line marked `RECHECK` or `VOID`, change it in `holds.jsonl`, not
 All repos on one page: [ALL.md](https://github.com/JinnZ2/JinnZ2/blob/main/pr-map/ALL.md).
 
 ```text
-3 OPEN
+2 OPEN
 
 WAITING ON, HERE OR UP THE CHAIN
 FIX       ████████████   2
-PIECE     ██████         1
 
 OPEN GAPS ████████████   2
           named in their own text, counted apart
@@ -42,4 +41,3 @@ Knowledge holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/blob/mai
 | then |  | · | GAP: one full run of 64 arms (WO-GAPS1228 G18) | Grok |  | OBSERVED, bus order |
 | [46](https://github.com/JinnZ2/study-aperture/pull/46) | two outside runs | · | FIX: resync, place the note beside the newer one (WO-MISSING1228 M12) | GLM | conflict, checks green | OBSERVED, OWED.md |
 | then |  | · | GAP: two papers' own results (WO-GAPS1228 G11) | DeepSeek |  | OBSERVED, bus order |
-| [51](https://github.com/JinnZ2/study-aperture/pull/51) | old to-do list | · | PIECE: one small result copied over, then it closes | Claude | checks green | DERIVED, evidence sort 2026-12-28 |
