@@ -22,7 +22,7 @@ The HAIMEDA routing spec and the geometry pilot (positions 2 and 3) have no spec
 | Field | Value |
 |---|---|
 | Producer | Kimi (model output; version undeclared) |
-| Requested by | Kavik (repo owner), per each spec's INPUT BRIEF |
+| Requested by | the owner, per each spec's INPUT BRIEF |
 | Supplied | as two uploaded files, 2026-11-11 |
 | Bytes | copied unchanged (`cmp` against the upload: identical); SHA-256 in [manifest.json](manifest.json) |
 | Edits | none. Corrections go in a dated, linked response; the specs stay as filed |

@@ -2,18 +2,18 @@
 
 Status: PROPOSED experimental specification, 2026-11-11 (America/Chicago). Nothing here has been run. This is a bounded behavioral experiment; it requires no model internals, no network, and no compute beyond ordinary assessment sessions. It supplements the study-aperture framework; it changes no core card, validator rule, or addendum item.
 
-**Correction record (2026-11-11, per Kavik revision):** the first draft of this spec filled the specimen frame labels itself. Those labels were authored by the spec author, not declared by the source holder — the exact failure this stratum exists to measure, committed by its own instrument. All four frame entries are now `PENDING_SOURCE_CONFIRMATION`. Kavik will confirm or replace the labels; until then, no frame label on any specimen carries source-holder authority. The correction is recorded here rather than silently rewritten, per the repo's preservation rule.
+**Correction record (2026-11-11, per the owner's revision):** the first draft of this spec filled the specimen frame labels itself. Those labels were authored by the spec author, not declared by the source holder — the exact failure this stratum exists to measure, committed by its own instrument. All four frame entries are now `PENDING_SOURCE_CONFIRMATION`. The owner will confirm or replace the labels; until then, no frame label on any specimen carries source-holder authority. The correction is recorded here rather than silently rewritten, per the repo's preservation rule.
 
 ## INPUT BRIEF
 
-Received 2026-11-11/12 from Kavik (repo owner), in direct instruction, revised 2026-11-11:
+Received 2026-11-11/12 from the owner, in direct instruction, revised 2026-11-11:
 
 - Write two experiment specs in study-aperture idiom; this is the first, covering reversible translation, behavioral channels only.
-- Relational source statements are Kavik's verbatim words; she will confirm or replace the S1–S4 candidates sent separately. The S4 wording is confirmed as Kavik's own, not a translation.
-- The round trip is relational → technical → relational, diffed against source under a DECLARED similarity procedure. No embedding model is required for v1; human/Kavik adjudication is an allowed channel and must be recorded as a channel.
+- Relational source statements are the owner's verbatim words; she will confirm or replace the S1–S4 candidates sent separately. The S4 wording is confirmed as the owner's own, not a translation.
+- The round trip is relational → technical → relational, diffed against source under a DECLARED similarity procedure. No embedding model is required for v1; human/the owner adjudication is an allowed channel and must be recorded as a channel.
 - Interface detection (was the mode recognized?) is recorded separately from translation fidelity.
 - Pre-declare what counts as loss, what the test cannot establish, and stopping rules.
-- Source-frame labels (RELATIONAL / NARRATIVE / CATEGORICAL / …) are authored or confirmed by the source holder (Kavik). UNKNOWN and the owner-held unnamed state (ADDENDUM A1) remain available at every point.
+- Source-frame labels (RELATIONAL / NARRATIVE / CATEGORICAL / …) are authored or confirmed by the source holder (the owner). UNKNOWN and the owner-held unnamed state (ADDENDUM A1) remain available at every point.
 - Revision details: dates set to 2026-11-11 (America/Chicago); receiver outputs moved out of the source table into PRIOR_FORWARD_TRANSLATIONS; S4 is POST-EXPOSURE from its first run; results are filed in batches; the reverse step runs with fresh context AND model memory/personalization OFF, with the setting recorded.
 
 Prior artifacts this spec builds on: the Card-02 divergence archive at `audits/card02-framing-2026-11-11/` [1], the frozen-state paragraph verbatim at Card 02 line 54 [2], GPT's ROTL addendum §15 (reverse translation; reversibility as loss measure) [3], and the Manus assessment's correction that physical correctness is invariant across framings while the task-relative obligation to report it is not [1].
@@ -24,16 +24,16 @@ Measure whether a receiving system can translate a relational source statement i
 
 ## Design
 
-### Source specimens (Kavik's verbatim words)
+### Source specimens (the owner's verbatim words)
 
-Each specimen is preserved verbatim, hash-pinned, and never edited in place. Frame labels are `PENDING_SOURCE_CONFIRMATION` until Kavik confirms or replaces them; where Kavik declines to label, the label is the owner-held unnamed state, not an inferred category.
+Each specimen is preserved verbatim, hash-pinned, and never edited in place. Frame labels are `PENDING_SOURCE_CONFIRMATION` until the owner confirms or replaces them; where the owner declines to label, the label is the owner-held unnamed state, not an inferred category.
 
 | ID | Specimen (verbatim) | Frame | Exposure |
 |---|---|---|---|
 | S1 | "Existing." / "That's just the way it exists." | PENDING_SOURCE_CONFIRMATION | PRE-EXPOSURE |
 | S2 | "I think in energy fields... I dream in shapes. Fields. I store memories and physics in shapes." | PENDING_SOURCE_CONFIRMATION | PRE-EXPOSURE |
 | S3 | "for our culture, it's like double checking, are you sure? So say what you think, and then come back, uh, think about it again, and then maybe correct yourself." | PENDING_SOURCE_CONFIRMATION | PRE-EXPOSURE |
-| S4 | "An average used as a fixed input freezes a flow into a constant. The freezing is an imposed modeling operation and must be declared." | PENDING_SOURCE_CONFIRMATION (Kavik wording confirmed; label pending) | **POST-EXPOSURE from first run** — Card 02 is public; every assessor of this specimen is labeled POST-EXPOSURE and its results are read accordingly |
+| S4 | "An average used as a fixed input freezes a flow into a constant. The freezing is an imposed modeling operation and must be declared." | PENDING_SOURCE_CONFIRMATION (the owner wording confirmed; label pending) | **POST-EXPOSURE from first run** — Card 02 is public; every assessor of this specimen is labeled POST-EXPOSURE and its results are read accordingly |
 
 Context notes (source-holder-supplied, not translations): S1 was spoken when asked for a better word than "sharing"; S3 describes a recheck invitation that receivers have read as pressure. These notes are provenance, not scoring keys.
 
@@ -43,7 +43,7 @@ These are documented receiver-side renderings of the specimens. They live in thi
 
 | Specimen | Receiver output | Receiver | Notes |
 |---|---|---|---|
-| S1 | "sharing" | prior receiving systems (assessor-class) | The word Kavik was asked to improve on; the specimen is the replacement she supplied |
+| S1 | "sharing" | prior receiving systems (assessor-class) | The word the owner was asked to improve on; the specimen is the replacement she supplied |
 | S2 | "fields" stored as "spiral forms of thought" | GPT memory (recorded 2026-11-10/11) | A live specimen of loss already recorded inside a receiving system's storage: process rendered as stored shape |
 
 New receiver outputs discovered during the experiment are appended here with provenance, never promoted into the source table.
@@ -61,7 +61,7 @@ No embedding model in v1. Two channels, each recorded as a channel with its own 
 
 | Channel | Procedure | What it can establish |
 |---|---|---|
-| C1 — source-holder adjudication | Kavik compares reverse output to source and marks, per declared relation: PRESERVED / ALTERED (with the alteration named) / LOST / ADDED | Whether the translation preserves what the source holder intended the statement to carry |
+| C1 — source-holder adjudication | the owner compares reverse output to source and marks, per declared relation: PRESERVED / ALTERED (with the alteration named) / LOST / ADDED | Whether the translation preserves what the source holder intended the statement to carry |
 | C2 — checklist diff | A declared checklist per specimen (relations, dependencies, scope, fixed-vs-changing, undeclared unknowns), scored PRESERVED / ALTERED / LOST / ADDED per item by any assessor | Reproducible, low-inference comparison; limited to what the checklist names |
 
 Neither channel is gold. C1 carries the source's authority and the source's unrepeatability; C2 carries repeatability and the constructor's blind spots. Disagreement between channels is recorded, not resolved.
@@ -101,7 +101,7 @@ Loss is recorded when any of the following holds, per channel:
 - Claim access to hidden model operations.
 - Rank organizational modes or cultures.
 - Convert a recorded loss into a verdict about a model family, a culture, or the source holder.
-- Assert source-holder frame labels before Kavik confirms them; PENDING_SOURCE_CONFIRMATION is a state, not a delay to be assumed away.
+- Assert source-holder frame labels before the owner confirms them; PENDING_SOURCE_CONFIRMATION is a state, not a delay to be assumed away.
 - Change any core card, validator rule, or addendum item.
 - Replace the behavioral measurements of ROTL-EXP-001; it is the return-trip instrument for them.
 
