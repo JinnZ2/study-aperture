@@ -9,7 +9,7 @@ input brief ──► Kimi ──► SWEEP.md (verbatim) ──► this README (
    + Card 02 material        4 proposed pilots        two orderings (Kimi / chat-side)
    + GPT addendum            0 executed               pending specs: 2, PROPOSED
    + Manus material
-   (as supplied by Kavik)
+   (as supplied by the owner)
 ```
 
 ## Provenance
@@ -18,9 +18,9 @@ input brief ──► Kimi ──► SWEEP.md (verbatim) ──► this README (
 |---|---|
 | Producer | Kimi (model output; version/backend not declared) |
 | Date | 2026-11-11 |
-| Input brief | study-aperture repository state + prior Card 02 / GPT addendum / Manus material, as supplied by Kavik |
+| Input brief | study-aperture repository state + prior Card 02 / GPT addendum / Manus material, as supplied by the owner |
 | Input brief bytes | not supplied; the exact prompt and attachments Kimi received are UNDECLARED |
-| Capture | transcribed from a chat paste supplied by Kavik; not a signed or complete export |
+| Capture | transcribed from a chat paste supplied by the owner; not a signed or complete export |
 | File | [SWEEP.md](SWEEP.md), text exactly as pasted; no heading, status line or correction added |
 | Integrity | [manifest.json](manifest.json) pins SHA-256 and byte count. A hash detects local change; it does not authenticate the producer or any cited claim |
 
@@ -61,7 +61,7 @@ The sweep describes this repository from its brief. Where that description can b
 Kept side by side; neither is adopted by filing it.
 
 ```
-Kimi's order (SWEEP.md)                     chat-side reorder for Kavik's constraints
+Kimi's order (SWEEP.md)                     chat-side reorder for the owner's constraints
 -----------------------                     -----------------------------------------
 1 linear org-mode probe   [GPU, weights]    1 EXP-002 reversible-translation metric
 2 EXP-002 round-trip metric [behavioural]   2 HAIMEDA-style type-aware routing spec

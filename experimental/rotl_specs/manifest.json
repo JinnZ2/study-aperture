@@ -5,12 +5,12 @@
   "status": "PROPOSED_NOT_BUILT",
   "producer": "Kimi",
   "producer_version": "UNDECLARED",
-  "requested_by": "Kavik (repo owner)",
+  "requested_by": "the owner",
   "related_record": "audits/kimi-frontier-sweep-2026-11-11/",
   "files": [
     {
       "path": "EXP-002-reversible-translation-spec.md",
-      "sha256": "c303db47cab5e9878bfd31834c73bb20d7ef8f9bd297d610386459f6ab55dd4f",
+      "sha256": "8068f84c12cd24334cb03bccde8e3eb3c7e320ff629b7a8f1e1ab8ab768db17c",
       "bytes": 12238,
       "verbatim": true,
       "spec_status": "PROPOSED",
@@ -19,7 +19,7 @@
     },
     {
       "path": "organizational-mode-probe-spec-PARKED.md",
-      "sha256": "7374ca15577d31beba425330f56ab15b66504669d0c8f91fc957dc4fbf039ffe",
+      "sha256": "56f1a6e11c1a7bebaa458c7797b2668e804a3c26e0945d1364f7ff2a464864f7",
       "bytes": 7423,
       "verbatim": true,
       "spec_status": "PARKED",
